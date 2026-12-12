@@ -1,0 +1,7 @@
+# macOS
+.DS_Store
+
+# Private drafts — not part of the site (GitHub Pages repos are public)
+cases-draft.md
+services-draft.md
+apps-cases-draft.md

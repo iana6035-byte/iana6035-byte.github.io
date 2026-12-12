@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mood Effex — Case study · Yana Tkachuk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,wght@1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#F5F1E8;--paper-2:#EEEAE0;--ink:#0E0F12;--ink-2:#3A3D45;--ink-3:#6B6F78;
+    --rule:rgba(14,15,18,.12);
+    --lime:#C6F24C;--magenta:#FF3D9A;
+  --error:#FF5A5F;--cobalt:#2F4DFF;--sun:#FFC93A;
+    --sans:"Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --body:"Inter", ui-sans-serif, system-ui, sans-serif;
+    --serif:"Fraunces", Georgia, serif;
+    --mono:"JetBrains Mono", ui-monospace, monospace;
+    --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;
+    --space-6:24px;--space-7:28px;--space-8:32px;--space-9:40px;--space-10:48px;
+    --space-11:56px;--space-12:64px;--space-13:96px;
+    --r-sm:8px;--r-md:12px;--r-lg:16px;--r-xl:24px;--r-pill:999px;
+    --bw-2:1.5px;
+    --text-caption:0.75rem;--text-button:0.875rem;--text-body2:0.875rem;
+    --text-body1:1rem;--text-body-lg:1.125rem;
+    --text-h6:1.25rem;--text-h5:1.5rem;--text-h4:2.125rem;--text-h3:2.75rem;--text-h2:3.75rem;--text-h1:6rem;--text-display:clamp(96px,11vw,188px);
+    --fw-regular:400;--fw-medium:500;--fw-semibold:600;--fw-bold:700;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--body);font-size:var(--text-body1);font-weight:var(--fw-regular);line-height:1.5;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-top:96px}
+  em{font-family:var(--serif);font-style:italic;font-weight:400}
+  a{color:inherit}
+  .micro{font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .wrap{max-width:1400px;margin:0 auto;padding:0 var(--space-7);position:relative;z-index:2}
+
+  /* ============== NAV (identical to home) ============== */
+  .nav{position:fixed;top:var(--space-3);left:var(--space-3);right:var(--space-3);display:flex;align-items:center;justify-content:space-between;padding:var(--space-4) var(--space-3) var(--space-4) var(--space-5);background:var(--ink);color:var(--paper);border-radius:var(--r-pill);z-index:40;box-shadow:0 10px 40px -20px rgba(0,0,0,.5)}
+  .nav__logo{display:inline-flex;align-items:center;gap:var(--space-3);font-family:var(--sans);font-weight:var(--fw-bold);font-size:var(--text-body-lg);letter-spacing:-.01em;color:var(--paper);text-decoration:none;background:transparent;border:0;padding:0}
+  .nav__spark{width:24px;height:24px;border-radius:50%;background:var(--lime);display:inline-flex;align-items:center;justify-content:center;color:var(--ink);font-size:var(--text-body2);animation:spin 10s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .nav__pills{display:inline-flex;gap:2px;padding:var(--space-1);background:rgba(255,255,255,.08);border-radius:var(--r-pill)}
+  .nav__pill{padding:var(--space-2) var(--space-5);border-radius:var(--r-pill);font-size:var(--text-body1);font-weight:var(--fw-medium);color:rgba(255,255,255,.85);text-decoration:none;transition:background .15s ease,color .15s ease}
+  .nav__pill:hover{background:var(--lime);color:var(--ink)}
+  .nav__right{display:inline-flex;align-items:center;gap:var(--space-3)}
+  .nav__cta{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-3) var(--space-3) var(--space-5);border-radius:var(--r-pill);background:var(--lime);color:var(--ink);font-weight:var(--fw-semibold);font-size:var(--text-body1);text-decoration:none;transition:transform .15s ease}
+  .nav__cta:hover{transform:translateY(-1px)}
+  .nav__cta .arr{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--lime);display:inline-flex;align-items:center;justify-content:center;font-size:var(--text-body1)}
+
+  /* ============== HERO (asymmetric) ============== */
+  .case-hero{padding:var(--space-13) 0 var(--space-10)}
+  .case-hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-9);align-items:start}
+  .case-hero__title{font-family:var(--sans);font-weight:var(--fw-bold);font-size:clamp(var(--text-h3),6vw,var(--text-h1));line-height:.96;letter-spacing:-.03em;margin:0;max-width:900px;color:var(--ink)}
+  .case-hero__meta{display:flex;flex-direction:column;gap:var(--space-4);padding-top:var(--space-3)}
+  .case-hero__kicker{font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .case-hero__sub{font-family:var(--body);font-size:var(--text-body-lg);line-height:1.5;color:var(--ink-2);margin:0}
+  .case-hero__tags{display:flex;gap:var(--space-2);flex-wrap:wrap}
+  .case-hero__tag{display:inline-flex;align-items:center;padding:var(--space-2) var(--space-4);border-radius:var(--r-pill);font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.06em;text-transform:uppercase;background:var(--paper-2);color:var(--ink-2);border:1px solid var(--rule)}
+
+  /* ============== MEDIA BLOCK (placeholder or image) ============== */
+  .case-media{display:block;width:100%;border-radius:var(--r-lg);overflow:hidden;border:1.5px solid var(--ink);background:var(--paper-2)}
+  .case-media--ph{position:relative;display:flex;align-items:center;justify-content:center;min-height:520px;font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.85);background:linear-gradient(150deg, var(--cobalt), var(--magenta));overflow:hidden}
+  .case-media--ph::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 8px, transparent 8px 18px);pointer-events:none}
+  .case-media--anim{display:flex;justify-content:center;background:transparent;border:0}
+  .case-media--anim video{display:block;max-width:100%;max-height:80vh;width:auto;height:auto;border-radius:var(--r-lg);border:1.5px solid var(--ink)}
+  .case-media img{display:block;width:100%;height:auto}
+  .case-media--long{max-height:780px;overflow:hidden}
+  .case-media--long img{height:auto}
+
+  /* ============== BLOCK / SECTION ============== */
+  .case-block{padding:var(--space-13) 0}
+  .case-block--tight{padding:var(--space-10) 0}
+
+  /* ============== 2-COL (About + Challenge etc) ============== */
+  .case-2col{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-10);margin-top:var(--space-9)}
+  .case-col__kicker{font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 var(--space-3)}
+  .case-col__title{font-family:var(--sans);font-weight:var(--fw-bold);font-size:var(--text-h4);line-height:1;letter-spacing:-.02em;margin:0 0 var(--space-4);color:var(--ink)}
+  .case-col__text{font-size:var(--text-body-lg);line-height:1.55;color:var(--ink-2);max-width:50ch;margin:0}
+
+  /* ============== LEFT TEXT + RIGHT MEDIA / METRICS ============== */
+  .case-split{display:grid;grid-template-columns:1fr 1.5fr;gap:var(--space-10);align-items:start}
+  .case-split__title{font-family:var(--sans);font-weight:var(--fw-bold);font-size:var(--text-h3);line-height:1;letter-spacing:-.02em;margin:0 0 var(--space-4);color:var(--ink)}
+  .case-split__text{font-size:var(--text-body-lg);line-height:1.55;color:var(--ink-2);max-width:46ch;margin:0}
+
+  /* ============== METRICS GRID (open lines, no closed cards) ============== */
+  .case-metrics{display:grid;grid-template-columns:1fr 1fr}
+  .case-metric{padding:var(--space-8) var(--space-7);display:flex;flex-direction:column;gap:var(--space-3)}
+  .case-metric:nth-child(odd){border-right:1px solid var(--ink)}
+  .case-metric:nth-child(-n+2){border-bottom:1px solid var(--ink)}
+  .case-metric__n{font-family:var(--sans);font-weight:var(--fw-bold);font-size:clamp(var(--text-h3),5vw,var(--text-h1));line-height:1;letter-spacing:-.03em;color:var(--ink)}
+  .case-metric__n sup{font-size:.45em;color:var(--cobalt);vertical-align:super}
+  .case-metric__l{font-family:var(--sans);font-weight:var(--fw-semibold);font-size:var(--text-body-lg);color:var(--ink)}
+  .case-metric__d{font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);line-height:1.5}
+
+  /* ============== GOALS GRID (2×2, bordered) ============== */
+  .case-goals{display:grid;grid-template-columns:1fr 1fr}
+  .goal{padding:var(--space-8) var(--space-7);display:flex;flex-direction:column;gap:var(--space-3);min-height:148px}
+  .goal:nth-child(odd){border-right:1px solid var(--ink)}
+  .goal:nth-child(-n+2){border-bottom:1px solid var(--ink)}
+  .goal__n{font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .goal__t{font-family:var(--sans);font-weight:var(--fw-semibold);font-size:var(--text-h6);line-height:1.15;letter-spacing:-.01em;color:var(--ink)}
+
+  /* ============== DECISION (title + subtitle + 2 media) ============== */
+  .case-decision{padding:var(--space-11) 0;border-top:1px solid var(--rule)}
+  .case-decision:first-of-type{border-top:0;padding-top:var(--space-6)}
+  .case-decision__kicker{font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 var(--space-3)}
+  .case-decision__title{font-family:var(--sans);font-weight:var(--fw-bold);font-size:var(--text-h4);line-height:1.05;letter-spacing:-.02em;margin:0 0 var(--space-4);color:var(--ink);max-width:22ch}
+  .case-decision__text{font-size:var(--text-body-lg);line-height:1.55;color:var(--ink-2);max-width:64ch;margin:0}
+  .case-decision__media{display:flex;flex-direction:column;gap:var(--space-5);margin-top:var(--space-9)}
+  .case-media-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5);align-items:start}
+  .case-decision__media .case-media{width:100%}
+  .case-decision__media .case-media--ph{min-height:0;text-align:center;padding:var(--space-6)}
+  .case-decision__media > .case-media--ph{aspect-ratio:16/10}
+  .case-media-row .case-media--ph{aspect-ratio:4/3}
+  /* token displays (palette, typography) — equal HEIGHT, natural width, no frame */
+  .case-tokens{display:flex;justify-content:space-between;align-items:center;gap:var(--space-10);flex-wrap:wrap;padding:var(--space-6) 0}
+  .case-tokens img{height:clamp(200px,22vw,340px);width:auto;max-width:100%;display:block}
+
+  /* ============== MOBILE MOCKUPS (staggered iPhone row) ============== */
+  .case-mobiles{display:flex;justify-content:center;align-items:flex-start;gap:var(--space-9);padding:var(--space-8) 0}
+  .case-mobiles .case-media{flex:0 0 22%}
+  .case-mobiles .case-media:nth-child(even){transform:translateY(14%)}
+  .case-mobiles .case-media--ph{aspect-ratio:9/19;min-height:0;padding:var(--space-4);text-align:center;border-radius:var(--r-xl)}
+  /* transparent framed-phone PNGs → floating device w/ soft drop-shadow */
+  .case-mobiles .case-media--device{border:0;background:transparent;border-radius:0;overflow:visible;filter:drop-shadow(0 24px 36px rgba(14,15,18,.28))}
+
+  /* ============== PROCESS (centered) ============== */
+  .case-process{text-align:left}
+  .case-process__kicker{font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin:0 0 var(--space-3)}
+  .case-process__title{font-family:var(--sans);font-weight:var(--fw-bold);font-size:clamp(var(--text-h3),6vw,var(--text-h1));line-height:1;letter-spacing:-.03em;margin:0;color:var(--ink)}
+  .case-process__sub{font-size:var(--text-body-lg);color:var(--ink-2);margin:var(--space-4) 0 0}
+  .case-process__steps{margin-top:var(--space-10);text-align:left;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+  .case-process__step{display:grid;grid-template-columns:60px 320px 1fr;align-items:center;gap:var(--space-6);padding:var(--space-6) var(--space-4);border-bottom:1px solid var(--rule);transition:background .25s ease}
+  .case-process__step:last-child{border-bottom:0}
+  .case-process__step:hover{background:var(--lime)}
+  .case-process__num{font-family:var(--mono);font-size:var(--text-caption);color:var(--ink-3)}
+  .case-process__step:hover .case-process__num{color:var(--ink)}
+  .case-process__name{font-family:var(--sans);font-weight:var(--fw-bold);font-size:var(--text-h5);letter-spacing:-.01em;line-height:1.15;color:var(--ink)}
+  .case-process__desc{font-size:var(--text-body1);line-height:1.55;color:var(--ink-2)}
+
+  /* ============== INSIGHT ============== */
+  .case-insight{display:grid;grid-template-columns:1fr 2fr;gap:var(--space-10);align-items:start}
+  .case-insight__kicker{font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .case-insight__text{font-size:var(--text-body-lg);line-height:1.6;color:var(--ink-2);max-width:64ch;margin:0}
+
+  /* ============== MORE WORKS ============== */
+  .section__title h2{font-family:var(--sans);font-weight:var(--fw-bold);font-size:clamp(var(--text-h3),6vw,var(--text-h1));line-height:.96;letter-spacing:-.03em;margin:0;max-width:900px;color:var(--ink)}
+  .section__title h2 em{color:var(--cobalt)}
+  .case-more__bottom{display:flex;justify-content:center;margin-top:var(--space-10)}
+  .case-more__btn{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-3) var(--space-3) var(--space-5);border-radius:var(--r-pill);background:var(--lime);color:var(--ink);border:var(--bw-2) solid var(--ink);font-weight:var(--fw-semibold);font-size:var(--text-body1);text-decoration:none;transition:transform .15s ease;font-family:var(--body)}
+  .case-more__btn:hover{transform:translateY(-1px)}
+  .case-more__btn .arr{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--lime);display:inline-flex;align-items:center;justify-content:center;font-size:var(--text-body1)}
+  .case-more__grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5)}
+
+  /* ============== CARD (reused for More works) ============== */
+  .card{position:relative;border:1.5px solid var(--ink);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;background:var(--paper-2);transition:transform .25s cubic-bezier(.2,.6,.2,1),box-shadow .25s ease;min-height:360px;cursor:pointer;text-decoration:none;color:inherit}
+  .card:hover{transform:translate(-4px,-4px);box-shadow:6px 6px 0 var(--ink)}
+  .card__cover{position:relative;flex:1;min-height:220px;display:flex;align-items:center;justify-content:center;overflow:hidden;background-size:cover;background-position:center}
+  .card__cover--bg{background-size:cover;background-position:center;background-repeat:no-repeat}
+  .card__cover--bg::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg, rgba(14,15,18,.28), rgba(14,15,18,.5))}
+  .card--shot .card__cover{position:relative;min-height:360px;padding:var(--space-10) var(--space-8);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .shot{position:relative;z-index:1;display:flex;flex-direction:column;width:100%;background:var(--paper);border:var(--bw-2) solid var(--ink);border-radius:var(--r-md);box-shadow:0 24px 50px -18px rgba(14,15,18,.55),0 8px 18px -10px rgba(14,15,18,.35);overflow:hidden;transition:transform .3s cubic-bezier(.2,.6,.2,1)}
+  .card--shot:hover .shot{transform:translateY(calc(-1 * var(--space-2)))}
+  .shot__view{position:relative;height:320px;overflow:hidden}
+  .shot__page-img{position:absolute;top:0;left:0;width:100%;display:block;transition:transform .6s ease;transform:translateY(0)}
+  .card--shot:hover .shot__page-img{transition:transform 8s cubic-bezier(.33,0,.2,1);transform:translateY(calc(-100% + 320px))}
+  .card__meta{padding:var(--space-4) var(--space-5);background:var(--paper);border-top:1.5px solid var(--ink);display:flex;flex-direction:column;gap:var(--space-2)}
+  .card__top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:var(--text-caption);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+  .card__title{font-family:var(--sans);font-weight:var(--fw-semibold);font-size:var(--text-h6);line-height:1.15;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+  .card__tags{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-1)}
+  .chip{display:inline-flex;align-items:center;padding:var(--space-1) var(--space-3);border-radius:var(--r-pill);font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.06em;text-transform:uppercase;background:var(--paper-2);color:var(--ink-2);border:1px solid var(--rule)}
+  .cov-grad-mix{background:linear-gradient(150deg, var(--cobalt), var(--magenta))}
+  .cov-grad-cool{background:linear-gradient(150deg, var(--lime), var(--cobalt))}
+  .cov-grad-warm{background:linear-gradient(150deg, var(--sun), var(--magenta))}
+
+  /* ============== CONTACT (same as cases.html) ============== */
+  .contact{padding:var(--space-13) 0 var(--space-10);background:var(--paper);position:relative;z-index:2}
+  .contact__grid{display:grid;grid-template-columns:1fr 1.1fr;gap:var(--space-10)}
+  .contact__title{font-family:var(--sans);font-weight:var(--fw-bold);font-size:clamp(var(--text-h2),9vw,var(--text-display));line-height:.92;letter-spacing:-.035em;margin:var(--space-6) 0 var(--space-4);color:var(--ink)}
+  .contact__title em{color:var(--cobalt)}
+  .hl{background:var(--lime);padding:0 var(--space-3);border-radius:var(--r-md);display:inline-block}
+  .contact__sub{margin-top:var(--space-5);color:var(--ink-2);max-width:42ch}
+  .contact__direct{margin-top:var(--space-9);display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+  .c-link{display:grid;grid-template-columns:100px 1fr auto;align-items:center;padding:var(--space-4) 0;border-bottom:1px solid var(--rule);font-size:var(--text-body1);cursor:pointer;text-decoration:none;color:var(--ink);transition:padding .15s ease,background .15s ease}
+  .c-link:hover{padding-left:var(--space-3);padding-right:var(--space-3);background:var(--lime)}
+  .c-link .arr{opacity:0;transition:opacity .15s ease}
+  .c-link:hover .arr{opacity:1}
+  .contact__form{background:var(--ink);color:var(--paper);padding:var(--space-8);border-radius:var(--r-lg);box-shadow:6px 6px 0 var(--cobalt)}
+  .contact__fh{display:flex;justify-content:space-between;align-items:center;padding-bottom:var(--space-6);border-bottom:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.6)}
+  .field{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-5) 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .field__label{font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+  .field input,.field textarea{background:transparent;border:0;outline:0;color:var(--paper);font-family:var(--body);font-size:var(--text-body1);padding:var(--space-2) 0;width:100%;resize:vertical}
+  .field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.3)}
+  .field--focus .field__label{color:var(--lime)}
+  .chips{display:flex;flex-wrap:wrap;gap:var(--space-2);padding-top:var(--space-2)}
+  .chips .chip--sel{display:inline-flex;align-items:center;padding:var(--space-2) var(--space-4);border-radius:var(--r-pill);font-family:var(--mono);font-size:var(--text-button);letter-spacing:.06em;text-transform:uppercase;background:transparent;color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.2);cursor:pointer;transition:background .15s ease,color .15s ease}
+  .chips .chip--sel:hover{border-color:var(--lime);color:var(--lime)}
+  .chips .chip--on{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.chip--sel.chip--on:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.field--error{border-bottom-color:var(--error)}
+.field--error .field__label{color:var(--error)}
+.field__err{margin:0;font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.06em;color:var(--error)}
+.field__hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0}
+.contact__form{position:relative}
+.contact__legal{margin:0;font-size:var(--text-caption);line-height:1.5;color:rgba(255,255,255,.5)}
+.contact__legal a{color:rgba(255,255,255,.8);text-decoration:underline;text-underline-offset:2px}
+.contact__error{margin:0;font-size:var(--text-body2);line-height:1.5;color:var(--error)}
+.contact__error a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.btn--send[disabled]{opacity:.6;cursor:progress}
+  .contact__submit{display:flex;justify-content:space-between;align-items:center;padding-top:var(--space-5)}
+  .btn--send{display:inline-flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-3) var(--space-3) var(--space-5);border-radius:var(--r-pill);background:var(--lime);color:var(--ink);font-weight:var(--fw-semibold);font-size:var(--text-body1);border:0;cursor:pointer;font-family:var(--body);transition:transform .15s ease}
+  .btn--send:hover{transform:translateY(-1px)}
+  .btn--send .arr{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--lime);display:inline-flex;align-items:center;justify-content:center;font-size:var(--text-body2)}
+  .section__head{padding:var(--space-10) 0 var(--space-7);display:flex;flex-direction:column;gap:var(--space-4)}
+  .section__kicker{display:flex;gap:var(--space-3);align-items:center;padding-bottom:var(--space-4);border-bottom:1px solid var(--ink)}
+  .section__num{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--lime);font-family:var(--mono);font-size:var(--text-body2);font-weight:var(--fw-semibold)}
+  .section__kl{font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-2)}
+
+  /* ============== FOOTER ============== */
+  .foot{background:var(--ink);color:var(--paper);padding:var(--space-10) var(--space-7) var(--space-5)}
+  .foot__cols{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;gap:var(--space-8);padding-bottom:var(--space-10);border-bottom:1px solid rgba(255,255,255,.12)}
+  .foot__col{display:flex;flex-direction:column;gap:var(--space-3)}
+  .foot .micro{font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+  .foot__col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:var(--space-2);font-size:var(--text-body1)}
+  .foot__col ul li{cursor:pointer;opacity:.85;transition:all .15s ease}
+  .foot__col ul li:hover{opacity:1;color:var(--lime);padding-left:var(--space-1)}
+  .foot__col ul li a{color:inherit;text-decoration:none;display:block}
+  .foot__cookies{max-width:1400px;margin:0 auto;padding:var(--space-5) 0;font-family:var(--mono);font-size:var(--text-caption);text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.08)}
+  .foot__cookies a{color:var(--lime);text-decoration:none}
+  .foot__cookies a:hover{text-decoration:underline}
+  .foot__meta{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;padding:var(--space-5) 0 var(--space-8);font-family:var(--mono);font-size:var(--text-caption);text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.5)}
+
+  @media (max-width:900px){
+    .nav__pills{display:none}
+    .case-hero .wrap{grid-template-columns:1fr}
+    .case-2col{grid-template-columns:1fr}
+    .case-split{grid-template-columns:1fr}
+    .case-metrics{grid-template-columns:1fr 1fr}
+    .case-goals{grid-template-columns:1fr}
+    .goal:nth-child(odd){border-right:0}
+    .goal:nth-child(3){border-bottom:1px solid var(--ink)}
+    .case-media-row{grid-template-columns:1fr}
+    .case-tokens{flex-direction:column;gap:var(--space-8)}
+    .case-tokens img{height:auto;width:100%;max-width:360px}
+    .case-mobiles{flex-wrap:wrap;gap:var(--space-4)}
+    .case-mobiles .case-media{flex:0 0 44%}
+    .case-mobiles .case-media + .case-media{margin-left:0}
+    .case-mobiles .case-media:nth-child(even){transform:none}
+    .case-insight{grid-template-columns:1fr}
+    .case-process__step{grid-template-columns:auto 1fr;row-gap:var(--space-2)}
+    .case-process__desc{grid-column:1 / -1}
+    .case-more__grid{grid-template-columns:1fr}
+    .contact__grid{grid-template-columns:1fr}
+    .foot__cols{flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav__logo" href="../index.html"><span class="nav__spark">✳</span><span>Yana</span></a>
+  <div class="nav__pills">
+    <a class="nav__pill" href="../cases.html">Works</a>
+    <a class="nav__pill" href="../index.html#services">Services</a>
+    <a class="nav__pill" href="../index.html#about">About me</a>
+  </div>
+  <div class="nav__right">
+    <a class="nav__cta" href="#contact">
+      <span>Start a project</span>
+      <span class="arr">→</span>
+    </a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- ============== HERO ============== -->
+  <section class="case-hero">
+    <div class="wrap">
+      <h1 class="case-hero__title">Landing page for mood‑support <em>supplements</em></h1>
+      <div class="case-hero__meta">
+        <span class="case-hero__kicker">(Featured project)</span>
+        <p class="case-hero__sub">Designed a conversion‑focused landing page for a wellness supplement brand that builds trust, communicates product value, and guides users from discovery to purchase through a structured shopping journey.</p>
+        <div class="case-hero__tags">
+          <span class="case-hero__tag">Landing page</span>
+          <span class="case-hero__tag">Healthcare</span>
+          <span class="case-hero__tag">Supplements</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== COVER (full-site animation) ============== -->
+  <section class="case-block case-block--tight">
+    <div class="wrap">
+      <div class="case-media case-media--anim">
+        <video src="../assets/case-moodeffex-anim.mp4" autoplay muted loop playsinline></video>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 01 · OVERVIEW + GOALS ============== -->
+  <section class="case-block case-block--tight">
+    <div class="wrap">
+      <header class="section__head">
+        <div class="section__kicker">
+          <span class="section__num">01</span>
+          <span class="section__kl">The project</span>
+        </div>
+      </header>
+      <div class="case-split">
+        <div>
+          <h3 class="case-split__title">From first impression to confident purchase</h3>
+          <p class="case-split__text">Mood Effex is a natural supplement for mood support and stress relief. I designed a conversion‑focused landing page for people who want transparent product information before buying — explaining the composition and benefits, building credibility, and guiding visitors from discovery to a confident purchase.</p>
+        </div>
+        <div class="case-goals">
+          <div class="goal"><span class="goal__n">Goal 01</span><span class="goal__t">Communicate product value</span></div>
+          <div class="goal"><span class="goal__n">Goal 02</span><span class="goal__t">Build trust and credibility</span></div>
+          <div class="goal"><span class="goal__n">Goal 03</span><span class="goal__t">Educate users before purchase</span></div>
+          <div class="goal"><span class="goal__n">Goal 04</span><span class="goal__t">Maximize purchase conversion</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 02 · DESIGN DECISIONS (4 blocks) ============== -->
+  <section class="case-block">
+    <div class="wrap">
+      <header class="section__head">
+        <div class="section__kicker">
+          <span class="section__num">02</span>
+          <span class="section__kl">Design decisions</span>
+        </div>
+      </header>
+
+      <div class="case-decision">
+        <p class="case-decision__kicker">(Decision 01)</p>
+        <h3 class="case-decision__title">Clear value proposition</h3>
+        <p class="case-decision__text">Designed a strong hero section that immediately communicates the product's purpose, key benefits, and primary call to action — helping users quickly understand the offer.</p>
+        <div class="case-decision__media">
+          <div class="case-media-row">
+            <div class="case-media"><img src="../assets/case-moodeffex-d1-1.jpg" alt="Mood Effex — hero and value proposition" /></div>
+            <div class="case-media"><img src="../assets/case-moodeffex-d1-2.jpg" alt="Mood Effex — key benefits cards" /></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-decision">
+        <p class="case-decision__kicker">(Decision 02)</p>
+        <h3 class="case-decision__title">Educational product experience</h3>
+        <p class="case-decision__text">Presented ingredients, usage instructions, and health benefits in a structured format — helping users understand how the product works before making a purchase.</p>
+        <div class="case-decision__media">
+          <div class="case-media"><img src="../assets/case-moodeffex-d2-1.jpg" alt="Mood Effex — ingredients breakdown" /></div>
+          <div class="case-media-row">
+            <div class="case-media"><img src="../assets/case-moodeffex-d2-2.jpg" alt="Mood Effex — how it works" /></div>
+            <div class="case-media"><img src="../assets/case-moodeffex-d2-3.jpg" alt="Mood Effex — targeted health benefits" /></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-decision">
+        <p class="case-decision__kicker">(Decision 03)</p>
+        <h3 class="case-decision__title">Trust through social proof</h3>
+        <p class="case-decision__text">Strengthened purchase confidence with expert validation, customer testimonials, comparison tables, and frequently asked questions that address common concerns.</p>
+        <div class="case-decision__media">
+          <div class="case-media-row">
+            <div class="case-media"><img src="../assets/case-moodeffex-d3-1.jpg" alt="Mood Effex — comparison vs the rest" /></div>
+            <div class="case-media"><img src="../assets/case-moodeffex-d3-1-1.jpg" alt="Mood Effex — reviews and expert validation" /></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="case-decision">
+        <p class="case-decision__kicker">(Decision 04)</p>
+        <h3 class="case-decision__title">Conversion‑focused purchase flow</h3>
+        <p class="case-decision__text">Reduced friction at the final decision stage with transparent pricing, subscription options, secure payment methods, and a clear checkout‑focused call to action.</p>
+        <div class="case-decision__media">
+          <div class="case-media-row">
+            <div class="case-media"><img src="../assets/case-moodeffex-d4-1.jpg" alt="Mood Effex — pricing plans and final CTA" /></div>
+            <div class="case-media"><img src="../assets/case-moodeffex-d4-2.jpg" alt="Mood Effex — newsletter and footer with payment methods" /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== MOBILE / RESPONSIVE (4 mockups) ============== -->
+  <section class="case-block case-block--tight">
+    <div class="wrap">
+      <div class="case-mobiles">
+        <div class="case-media case-media--device"><img src="../assets/case-moodeffex-mob-1.png" alt="Mood Effex — mobile hero" /></div>
+        <div class="case-media case-media--device"><img src="../assets/case-moodeffex-mob-2.png" alt="Mood Effex — mobile screen 2" /></div>
+        <div class="case-media case-media--device"><img src="../assets/case-moodeffex-mob-3.png" alt="Mood Effex — mobile screen 3" /></div>
+        <div class="case-media case-media--device"><img src="../assets/case-moodeffex-mob-4.png" alt="Mood Effex — mobile screen 4" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 03 · PROJECT IMPACT ============== -->
+  <section class="case-block">
+    <div class="wrap">
+      <header class="section__head">
+        <div class="section__kicker">
+          <span class="section__num">03</span>
+          <span class="section__kl">Project impact</span>
+        </div>
+      </header>
+      <div class="case-split">
+        <div>
+          <h3 class="case-split__title">One guided journey to purchase</h3>
+          <p class="case-split__text">The experience combines educational content, trust‑building elements, and optimized conversion points into a single purchasing journey — helping users confidently evaluate the product and complete their purchase.</p>
+        </div>
+        <div class="case-metrics">
+          <div class="case-metric">
+            <div class="case-metric__n">+29<sup>%</sup></div>
+            <div class="case-metric__l">Completed purchases</div>
+            <div class="case-metric__d">A focused value proposition and clear CTAs moved more visitors to buy</div>
+          </div>
+          <div class="case-metric">
+            <div class="case-metric__n">+34<sup>%</sup></div>
+            <div class="case-metric__l">Add‑to‑cart rate</div>
+            <div class="case-metric__d">Stronger product framing encouraged more users to start a purchase</div>
+          </div>
+          <div class="case-metric">
+            <div class="case-metric__n">+22<sup>%</sup></div>
+            <div class="case-metric__l">Average session duration</div>
+            <div class="case-metric__d">Educational content kept visitors exploring the product longer</div>
+          </div>
+          <div class="case-metric">
+            <div class="case-metric__n">−18<sup>%</sup></div>
+            <div class="case-metric__l">Page abandonment</div>
+            <div class="case-metric__d">Trust signals and social proof reduced early exits before purchase</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== 06 · MORE WORKS ============== -->
+  <section class="case-block">
+    <div class="wrap">
+      <header class="section__head">
+        <div class="section__kicker">
+          <span class="section__num">04</span>
+          <span class="section__kl">More works</span>
+        </div>
+        <div class="section__title">
+          <h2>More from my <em>portfolio</em></h2>
+        </div>
+      </header>
+      <div class="case-more__grid">
+        <a class="card card--shot" href="totul.html">
+          <div class="card__cover cov-grad-cool card__cover--bg" style="background-image:url('../assets/case-totul-bg.jpg')">
+            <div class="shot"><div class="shot__view"><img class="shot__page-img" src="../assets/case-totul-full.jpg" alt="Totul Digital" /></div></div>
+          </div>
+          <div class="card__meta">
+            <div class="card__top"><span>02 · Totul Digital</span><span>+38% sign‑ups ↗</span></div>
+            <div class="card__title">Landing page for a marketing course</div>
+            <div class="card__tags"><span class="chip">Web design</span><span class="chip">Landing</span></div>
+          </div>
+        </a>
+        <a class="card card--shot" href="casmara.html">
+          <div class="card__cover cov-grad-warm card__cover--bg" style="background-image:url('../assets/case-casmara-bg.jpg')">
+            <div class="shot"><div class="shot__view"><img class="shot__page-img" src="../assets/case-casmara-full.jpg" alt="Casmara" /></div></div>
+          </div>
+          <div class="card__meta">
+            <div class="card__top"><span>10 · Casmara</span><span>+24% AOV ↗</span></div>
+            <div class="card__title">E‑commerce for skincare cosmetics</div>
+            <div class="card__tags"><span class="chip">E‑commerce</span><span class="chip">Skincare</span></div>
+          </div>
+        </a>
+      </div>
+      <div class="case-more__bottom">
+        <a class="case-more__btn" href="../cases.html"><span>View all projects</span><span class="arr">↗</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== CONTACT FORM (same as home/cases) ============== -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <header class="section__head">
+        <div class="section__kicker">
+          <span class="section__num">05</span>
+          <span class="section__kl">Contact</span>
+        </div>
+      </header>
+      <div class="contact__grid">
+        <div>
+          <h2 class="contact__title"><span style="white-space:nowrap">Let's <em>work</em></span><br /><span class="hl">together</span></h2>
+          <p class="contact__sub">Tell me a bit about your project — I'll get back to you within 24 hours.</p>
+          <div class="contact__direct">
+            <a class="c-link" href="mailto:iana6035@gmail.com"><span class="micro">email</span><span>iana6035@gmail.com</span><span class="arr">↗</span></a>
+            <a class="c-link" href="https://wa.me/380684706990" target="_blank" rel="noopener"><span class="micro">whatsapp</span><span>Message me</span><span class="arr">↗</span></a>
+          </div>
+        </div>
+        <form class="contact__form" id="brief-form" data-brief novalidate>
+          <div class="contact__fh">
+            <span class="micro">Start a brief</span>
+            <span class="micro" data-brief-status aria-live="polite">00 / 05</span>
+          </div>
+          <input type="text" name="_honey" class="field__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="field"><label class="field__label" for="brief-name">01  Your name</label><input id="brief-name" name="name" placeholder="Mei Lin" autocomplete="name" required aria-describedby="brief-name-err" /><p class="field__err" id="brief-name-err" hidden></p></div>
+          <div class="field"><label class="field__label" for="brief-email">02  Work email</label><input id="brief-email" type="email" name="email" placeholder="mei@company.co" autocomplete="email" inputmode="email" required aria-describedby="brief-email-err" /><p class="field__err" id="brief-email-err" hidden></p></div>
+          <div class="field">
+            <span class="field__label" id="brief-project-l">03  Project type</span>
+            <div class="chips" data-group="project" role="group" aria-labelledby="brief-project-l">
+              <button type="button" class="chip--sel" data-val="Web design">Web design</button>
+              <button type="button" class="chip--sel" data-val="E-commerce">E&#8209;commerce</button>
+              <button type="button" class="chip--sel" data-val="Mobile app">Mobile app</button>
+              <button type="button" class="chip--sel" data-val="Redesign">Redesign</button>
+              <button type="button" class="chip--sel" data-val="UX audit">UX audit</button>
+              <button type="button" class="chip--sel" data-val="Other">Other</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field__label" id="brief-budget-l">04  Budget (USD)</span>
+            <div class="chips" data-group="budget" role="group" aria-labelledby="brief-budget-l">
+              <button type="button" class="chip--sel" data-val="< 1k">&lt; 1k</button>
+              <button type="button" class="chip--sel" data-val="1-3k">1–3k</button>
+              <button type="button" class="chip--sel" data-val="3-5k">3–5k</button>
+              <button type="button" class="chip--sel" data-val="5k+">5k+</button>
+            </div>
+          </div>
+          <div class="field"><label class="field__label" for="brief-msg">05  About the problem</label><textarea id="brief-msg" name="message" rows="4" placeholder="What are you trying to make work?"></textarea></div>
+          <div class="contact__submit">
+            <span class="micro">Replies in 24h</span>
+            <button class="btn--send" type="submit"><span>Send the brief</span><span class="arr">→</span></button>
+          </div>
+          <p class="contact__error" data-brief-error role="alert" hidden>Couldn't send the brief. Please email me at <a href="mailto:iana6035@gmail.com">iana6035@gmail.com</a> — I'll reply within 24 hours.</p>
+          <p class="contact__legal">By sending, you agree to the <a href="../privacy-policy.html">Privacy Policy</a>.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__cols">
+    <div class="foot__col">
+      <span class="micro">Pages</span>
+      <ul>
+        <li><a href="../cases.html">Portfolio</a></li>
+        <li><a href="../index.html#services">Services</a></li>
+        <li><a href="../index.html#about">About me</a></li>
+      </ul>
+    </div>
+    <div class="foot__col">
+      <span class="micro">Services</span>
+      <ul>
+        <li><a href="../index.html#service-01">Web design</a></li>
+        <li><a href="../index.html#service-02">E&#8209;commerce design</a></li>
+        <li><a href="../index.html#service-03">Mobile app design</a></li>
+        <li><a href="../index.html#service-04">UX/UI redesign</a></li>
+        <li><a href="../index.html#service-05">UX audit &amp; optimization</a></li>
+      </ul>
+    </div>
+    <div class="foot__col">
+      <span class="micro">Elsewhere</span>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/yana-tkachuk-28390492/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://www.behance.net/iana60358ca5" target="_blank" rel="noopener">Behance ↗</a></li>
+        <li><a href="https://www.upwork.com/freelancers/~0127279904d4999194" target="_blank" rel="noopener">Upwork ↗</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__cookies">This site uses essential cookies only. See <a href="../privacy-policy.html">Privacy Policy</a> for details.</div>
+  <div class="foot__meta">
+    <span>© 2026 · Yana — All rights reserved</span>
+    <span>Ukraine ↔ Remote</span>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.chips').forEach(group=>{
+    group.querySelectorAll('button').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        group.querySelectorAll('button').forEach(b=>b.classList.remove('chip--on'));
+        btn.classList.add('chip--on');
+      });
+    });
+  });
+  document.querySelectorAll('.field input, .field textarea').forEach(el=>{
+    el.addEventListener('focus',()=>el.closest('.field').classList.add('field--focus'));
+    el.addEventListener('blur',()=>el.closest('.field').classList.remove('field--focus'));
+  });
+</script>
+
+<script src="../assets/brief-form.js" defer></script>
+<script src="../assets/nav-menu.js" defer></script>
+</body>
+</html>

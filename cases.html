@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cases — Yana Tkachuk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:ital,wght@1,400;1,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#F5F1E8;
+    --paper-2:#EEEAE0;
+    --ink:#0E0F12;
+    --ink-2:#3A3D45;
+    --ink-3:#6B6F78;
+    --rule:rgba(14,15,18,.12);
+    --lime:#C6F24C;
+    --magenta:#FF3D9A;
+  --error:#FF5A5F;
+    --cobalt:#2F4DFF;
+    --sun:#FFC93A;
+    --sans:"Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --body:"Inter", ui-sans-serif, system-ui, sans-serif;
+    --serif:"Fraunces", Georgia, serif;
+    --mono:"JetBrains Mono", ui-monospace, monospace;
+
+    --space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;
+    --space-6:24px;--space-7:28px;--space-8:32px;--space-9:40px;--space-10:48px;
+    --space-11:56px;--space-12:64px;--space-13:96px;
+
+    --r-sm:8px;--r-md:12px;--r-lg:16px;--r-pill:999px;
+    --bw-2:1.5px;
+
+    --text-caption:0.75rem;--text-button:0.875rem;--text-body2:0.875rem;
+    --text-body1:1rem;--text-body-lg:1.125rem;
+    --text-h6:1.25rem;--text-h5:1.5rem;--text-h4:2.125rem;--text-h3:2.75rem;--text-h2:3.75rem;--text-h1:6rem;--text-display:clamp(96px,11vw,188px);
+
+    --fw-regular:400;--fw-medium:500;--fw-semibold:600;--fw-bold:700;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--body);font-size:var(--text-body1);font-weight:var(--fw-regular);line-height:1.5;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden;padding-top:96px}
+  em{font-family:var(--serif);font-style:italic;font-weight:400}
+  a{color:inherit}
+  .micro{font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+
+  .wrap{max-width:1400px;margin:0 auto;padding:0 var(--space-7);position:relative;z-index:2}
+
+  /* ============== NAV ============== */
+  .nav{position:fixed;top:var(--space-3);left:var(--space-3);right:var(--space-3);display:flex;align-items:center;justify-content:space-between;padding:var(--space-4) var(--space-3) var(--space-4) var(--space-5);background:var(--ink);color:var(--paper);border-radius:var(--r-pill);z-index:40;box-shadow:0 10px 40px -20px rgba(0,0,0,.5)}
+  .nav__logo{display:inline-flex;align-items:center;gap:var(--space-3);font-family:var(--sans);font-weight:var(--fw-bold);font-size:var(--text-body-lg);letter-spacing:-.01em;color:var(--paper);text-decoration:none;background:transparent;border:0;padding:0}
+  .nav__spark{width:24px;height:24px;border-radius:50%;background:var(--lime);display:inline-flex;align-items:center;justify-content:center;color:var(--ink);font-size:var(--text-body2);animation:spin 10s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .nav__pills{display:inline-flex;gap:2px;padding:var(--space-1);background:rgba(255,255,255,.08);border-radius:var(--r-pill)}
+  .nav__pill{padding:var(--space-2) var(--space-5);border-radius:var(--r-pill);font-size:var(--text-body1);font-weight:var(--fw-medium);color:rgba(255,255,255,.85);text-decoration:none;transition:background .15s ease,color .15s ease}
+  .nav__pill:hover{background:var(--lime);color:var(--ink)}
+  .nav__right{display:inline-flex;align-items:center;gap:var(--space-3)}
+  .nav__cta{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-3) var(--space-3) var(--space-5);border-radius:var(--r-pill);background:var(--lime);color:var(--ink);font-weight:var(--fw-semibold);font-size:var(--text-body1);text-decoration:none;transition:transform .15s ease}
+  .nav__cta:hover{transform:translateY(-1px)}
+  .nav__cta .arr{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--lime);display:inline-flex;align-items:center;justify-content:center;font-size:var(--text-body1)}
+
+  /* ============== SECTION HEAD ============== */
+  .section__head{padding:var(--space-10) 0 var(--space-7);display:flex;flex-direction:column;gap:var(--space-4)}
+  .section__kicker{display:flex;gap:var(--space-3);align-items:center;padding-bottom:var(--space-4);border-bottom:1px solid var(--ink)}
+  .section__num{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--lime);font-family:var(--mono);font-size:var(--text-body2);font-weight:var(--fw-semibold)}
+  .section__kl{font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.15em;text-transform:uppercase;color:var(--ink-2)}
+  .cases-title{font-family:var(--sans);font-weight:var(--fw-bold);font-size:clamp(var(--text-h3),6vw,var(--text-h1));line-height:.96;letter-spacing:-.03em;margin:0;max-width:900px;color:var(--ink)}
+  .cases-title em{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--cobalt)}
+
+  /* ============== TABS ============== */
+  .tabs{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-8)}
+  .tab{display:inline-flex;align-items:center;padding:var(--space-2) var(--space-5);border-radius:var(--r-pill);border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-family:var(--mono);font-size:var(--text-button);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:background .15s ease,color .15s ease,transform .12s ease}
+  .tab:hover{background:var(--ink);color:var(--lime);transform:translateY(-1px)}
+  .tab--on{background:var(--ink);color:var(--lime)}
+
+  /* ============== CARD GRID ============== */
+  .work__grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5);padding-bottom:var(--space-13)}
+  .card{position:relative;border:1.5px solid var(--ink);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;background:var(--paper-2);transition:transform .25s cubic-bezier(.2,.6,.2,1),box-shadow .25s ease;min-height:360px;cursor:pointer}
+  .card:hover{transform:translate(-4px,-4px);box-shadow:6px 6px 0 var(--ink)}
+  .card__cover{position:relative;flex:1;min-height:220px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .card__meta{padding:var(--space-4) var(--space-5);background:var(--paper);border-top:1.5px solid var(--ink);display:flex;flex-direction:column;gap:var(--space-2)}
+  .card__top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:var(--text-caption);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+  .card__title{font-family:var(--sans);font-weight:var(--fw-semibold);font-size:var(--text-h6);line-height:1.15;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+  .card__tags{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-1)}
+  .chip{display:inline-flex;align-items:center;padding:var(--space-1) var(--space-3);border-radius:var(--r-pill);font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.06em;text-transform:uppercase;background:var(--paper-2);color:var(--ink-2);border:1px solid var(--rule)}
+
+  .cov-grad-mix{background:linear-gradient(150deg, var(--cobalt), var(--magenta))}
+  .cov-grad-cool{background:linear-gradient(150deg, var(--lime), var(--cobalt))}
+  .cov-grad-warm{background:linear-gradient(150deg, var(--sun), var(--magenta))}
+
+  /* Simple cover card — single image fills card cover */
+  .card--cover .card__cover{min-height:360px;padding:0;background-size:cover;background-position:center;background-repeat:no-repeat}
+
+  .card--shot .card__cover{position:relative;min-height:360px;padding:var(--space-10) var(--space-8);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .card__cover--bg{background-size:cover;background-position:center;background-repeat:no-repeat}
+  .card__cover--bg::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(180deg, rgba(14,15,18,.28), rgba(14,15,18,.5))}
+  .shot{position:relative;z-index:1;display:flex;flex-direction:column;width:100%;background:var(--paper);border:var(--bw-2) solid var(--ink);border-radius:var(--r-md);box-shadow:0 24px 50px -18px rgba(14,15,18,.55),0 8px 18px -10px rgba(14,15,18,.35);overflow:hidden;transition:transform .3s cubic-bezier(.2,.6,.2,1)}
+  .card--shot:hover .shot{transform:translateY(calc(-1 * var(--space-2)))}
+  .shot__view{position:relative;height:320px;overflow:hidden}
+  .shot__page-img{position:absolute;top:0;left:0;width:100%;display:block;transition:transform .6s ease;transform:translateY(0)}
+  .card--shot:hover .shot__page-img{transition:transform 8s cubic-bezier(.33,0,.2,1);transform:translateY(calc(-100% + 320px))}
+
+  /* App case — 3 phones */
+  .card--app .card__cover{position:relative;min-height:360px;padding:var(--space-9) var(--space-5) var(--space-6);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+  .phones{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:center;gap:var(--space-5);width:100%}
+  .phone{flex:1 1 0;min-width:0;max-width:160px;aspect-ratio:9/20;border:var(--bw-2) solid var(--ink);border-radius:12px;overflow:hidden;background:#17192c;box-shadow:0 18px 38px -16px rgba(0,0,0,.6),0 6px 14px -8px rgba(0,0,0,.45);transition:transform .3s cubic-bezier(.2,.6,.2,1)}
+  .phone__img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+  .phone--2{transform:translateY(calc(-1 * var(--space-5)))}
+  .card--app:hover .phone--1{transform:translateY(calc(-1 * var(--space-2)))}
+  .card--app:hover .phone--2{transform:translateY(calc(-1 * var(--space-7)))}
+  .card--app:hover .phone--3{transform:translateY(calc(-1 * var(--space-2)))}
+
+  /* ============== CONTACT ============== */
+  .contact{padding:var(--space-13) 0 var(--space-10);background:var(--paper);position:relative;z-index:2}
+  .contact__grid{display:grid;grid-template-columns:1fr 1.1fr;gap:var(--space-10)}
+  .contact__title{font-family:var(--sans);font-weight:var(--fw-bold);font-size:clamp(var(--text-h2),9vw,var(--text-display));line-height:.92;letter-spacing:-.035em;margin:var(--space-6) 0 var(--space-4);color:var(--ink)}
+  .contact__title em{color:var(--cobalt)}
+  .contact__title .hl{background:var(--lime);padding:0 var(--space-3);border-radius:var(--r-md);display:inline-block}
+  .contact__sub{margin-top:var(--space-5);color:var(--ink-2);max-width:42ch}
+  .contact__direct{margin-top:var(--space-9);display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+  .c-link{display:grid;grid-template-columns:100px 1fr auto;align-items:center;padding:var(--space-4) 0;border-bottom:1px solid var(--rule);font-size:var(--text-body1);cursor:pointer;text-decoration:none;color:var(--ink);transition:padding .15s ease,background .15s ease}
+  .c-link:hover{padding-left:var(--space-3);padding-right:var(--space-3);background:var(--lime)}
+  .c-link .arr{opacity:0;transition:opacity .15s ease}
+  .c-link:hover .arr{opacity:1}
+
+  .contact__form{background:var(--ink);color:var(--paper);padding:var(--space-8);border-radius:var(--r-lg);box-shadow:6px 6px 0 var(--cobalt)}
+  .contact__fh{display:flex;justify-content:space-between;align-items:center;padding-bottom:var(--space-6);border-bottom:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.6)}
+  .field{display:flex;flex-direction:column;gap:var(--space-2);padding:var(--space-5) 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .field__label{font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+  .field input,.field textarea{background:transparent;border:0;outline:0;color:var(--paper);font-family:var(--body);font-size:var(--text-body1);padding:var(--space-2) 0;width:100%;resize:vertical}
+  .field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.3)}
+  .field--focus .field__label{color:var(--lime)}
+  .chips{display:flex;flex-wrap:wrap;gap:var(--space-2);padding-top:var(--space-2)}
+  .chips .chip--sel{display:inline-flex;align-items:center;padding:var(--space-2) var(--space-4);border-radius:var(--r-pill);font-family:var(--mono);font-size:var(--text-button);letter-spacing:.06em;text-transform:uppercase;background:transparent;color:rgba(255,255,255,.85);border:1px solid rgba(255,255,255,.2);cursor:pointer;transition:background .15s ease,color .15s ease}
+  .chips .chip--sel:hover{border-color:var(--lime);color:var(--lime)}
+  .chips .chip--on{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.chip--sel.chip--on:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.field--error{border-bottom-color:var(--error)}
+.field--error .field__label{color:var(--error)}
+.field__err{margin:0;font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.06em;color:var(--error)}
+.field__hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0}
+.contact__form{position:relative}
+.contact__legal{margin:0;font-size:var(--text-caption);line-height:1.5;color:rgba(255,255,255,.5)}
+.contact__legal a{color:rgba(255,255,255,.8);text-decoration:underline;text-underline-offset:2px}
+.contact__error{margin:0;font-size:var(--text-body2);line-height:1.5;color:var(--error)}
+.contact__error a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.btn--send[disabled]{opacity:.6;cursor:progress}
+  .contact__submit{display:flex;justify-content:space-between;align-items:center;padding-top:var(--space-5)}
+  .btn--send{display:inline-flex;align-items:center;gap:var(--space-3);padding:var(--space-3) var(--space-3) var(--space-3) var(--space-5);border-radius:var(--r-pill);background:var(--lime);color:var(--ink);font-weight:var(--fw-semibold);font-size:var(--text-body1);border:0;cursor:pointer;font-family:var(--body);transition:transform .15s ease}
+  .btn--send:hover{transform:translateY(-1px)}
+  .btn--send .arr{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--lime);display:inline-flex;align-items:center;justify-content:center;font-size:var(--text-body2)}
+
+  /* ============== FOOTER ============== */
+  .foot{background:var(--ink);color:var(--paper);padding:var(--space-10) var(--space-7) var(--space-5)}
+  .foot__cols{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;gap:var(--space-8);padding-bottom:var(--space-10);border-bottom:1px solid rgba(255,255,255,.12)}
+  .foot__col{display:flex;flex-direction:column;gap:var(--space-3)}
+  .foot .micro{font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+  .foot__col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:var(--space-2);font-size:var(--text-body1)}
+  .foot__col ul li{cursor:pointer;opacity:.85;transition:all .15s ease}
+  .foot__col ul li:hover{opacity:1;color:var(--lime);padding-left:var(--space-1)}
+  .foot__col ul li a{color:inherit;text-decoration:none;display:block}
+  .foot__cookies{max-width:1400px;margin:0 auto;padding:var(--space-5) 0;font-family:var(--mono);font-size:var(--text-caption);text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.5);border-bottom:1px solid rgba(255,255,255,.08)}
+  .foot__cookies a{color:var(--lime);text-decoration:none}
+  .foot__cookies a:hover{text-decoration:underline}
+  .foot__meta{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;padding:var(--space-5) 0 var(--space-8);font-family:var(--mono);font-size:var(--text-caption);text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.5)}
+
+  @media (max-width:900px){
+    .work__grid{grid-template-columns:1fr}
+    .contact__grid{grid-template-columns:1fr}
+    .nav__pills{display:none}
+    .foot__cols{flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav__logo" href="index.html"><span class="nav__spark">✳</span><span>Yana</span></a>
+  <div class="nav__pills">
+    <a class="nav__pill" href="cases.html">Works</a>
+    <a class="nav__pill" href="index.html#services">Services</a>
+    <a class="nav__pill" href="index.html#about">About me</a>
+  </div>
+  <div class="nav__right">
+    <a class="nav__cta" href="#contact">
+      <span>Start a project</span>
+      <span class="arr">→</span>
+    </a>
+  </div>
+</nav>
+
+<main>
+  <section class="cases-hero">
+    <div class="wrap">
+      <header class="section__head">
+        <div class="section__kicker">
+          <span class="section__num">01</span>
+          <span class="section__kl">All cases</span>
+        </div>
+        <h1 class="cases-title">Selected work with <em>real</em> impact</h1>
+      </header>
+    </div>
+  </section>
+
+  <section class="cases-grid">
+    <div class="wrap">
+      <div class="tabs" role="tablist">
+        <button class="tab tab--on" data-cat="all">All</button>
+        <button class="tab" data-cat="web-design">Web design</button>
+        <button class="tab" data-cat="e-commerce">E-commerce</button>
+        <button class="tab" data-cat="apps">Apps</button>
+        <!-- HIDDEN until redesign cases are ready: <button class="tab" data-cat="redesign">Redesign</button> -->
+      </div>
+
+      <div class="work__grid">
+        <!-- 01 · Melodyk (e-commerce) -->
+        <a class="card card--shot" data-cat="e-commerce" href="cases/melodyk.html" style="text-decoration:none;color:inherit">
+          <div class="card__cover cov-grad-mix card__cover--bg" style="background-image:url('assets/case-melodyk-bg.jpg')">
+            <div class="shot">
+              <div class="shot__view">
+                <img class="shot__page-img" src="assets/case-melodyk-full.jpg" alt="Melodyk" />
+              </div>
+            </div>
+          </div>
+          <div class="card__meta">
+            <div class="card__top"><span>01 · Melodyk</span><span>+24% conv. ↗</span></div>
+            <div class="card__title">E&#8209;commerce for digital art prints</div>
+            <div class="card__tags"><span class="chip">E&#8209;commerce</span><span class="chip">Digital goods</span></div>
+          </div>
+        </a>
+
+        <!-- 02 · Totul Digital (web-design) -->
+        <a class="card card--shot" data-cat="web-design" href="cases/totul.html" style="text-decoration:none;color:inherit">
+          <div class="card__cover cov-grad-cool card__cover--bg" style="background-image:url('assets/case-totul-bg.jpg')">
+            <div class="shot">
+              <div class="shot__view">
+                <img class="shot__page-img" src="assets/case-totul-full.jpg" alt="Totul Digital" />
+              </div>
+            </div>
+          </div>
+          <div class="card__meta">
+            <div class="card__top"><span>02 · Totul Digital</span><span>+38% sign&#8209;ups ↗</span></div>
+            <div class="card__title">Landing page for a marketing course</div>
+            <div class="card__tags"><span class="chip">Web design</span><span class="chip">Landing</span></div>
+          </div>
+        </a>
+
+        <!-- 03 · By Levels (apps) -->
+        <a class="card card--app" data-cat="apps" href="cases/bylevels.html" style="text-decoration:none;color:inherit">
+          <div class="card__cover cov-grad-cool card__cover--bg" style="background-image:url('assets/case-bylevels-bg.jpg')">
+            <div class="phones">
+              <div class="phone phone--1"><img class="phone__img" src="assets/case-bylevels-01.jpg" alt="By Levels — screen 1" /></div>
+              <div class="phone phone--2"><img class="phone__img" src="assets/case-bylevels-02.png" alt="By Levels — screen 2" /></div>
+              <div class="phone phone--3"><img class="phone__img" src="assets/case-bylevels-03.jpg" alt="By Levels — screen 3" /></div>
+            </div>
+          </div>
+          <div class="card__meta">
+            <div class="card__top"><span>03 · By Levels</span><span>+32% retention ↗</span></div>
+            <div class="card__title">English&#8209;learning app for iOS &amp; Android</div>
+            <div class="card__tags"><span class="chip">Mobile app</span><span class="chip">EdTech</span></div>
+          </div>
+        </a>
+
+        <!-- HIDDEN until case page is ready: 04 · Balbek bureau (redesign)
+        <article class="card card--shot" data-cat="redesign">
+          <div class="card__cover cov-grad-warm card__cover--bg" style="background-image:url('assets/case-balbek-bg.jpg')">
+            <div class="shot">
+              <div class="shot__view">
+                <img class="shot__page-img" src="assets/case-balbek-full.jpg" alt="Balbek bureau" />
+              </div>
+            </div>
+          </div>
+          <div class="card__meta">
+            <div class="card__top"><span>04 · Balbek bureau</span><span>+40% inquiries ↗</span></div>
+            <div class="card__title">Website redesign for an architecture studio</div>
+            <div class="card__tags"><span class="chip">Redesign</span><span class="chip">Architecture</span></div>
+          </div>
+        </article>
+        -->
+
+        <!-- 05 · Jobey (web-design) -->
+        <a class="card card--shot" data-cat="web-design" href="cases/jobey.html" style="text-decoration:none;color:inherit">
+          <div class="card__cover cov-grad-mix card__cover--bg" style="background-image:url('assets/case-jobey-bg.jpg')">
+            <div class="shot"><div class="shot__view"><img class="shot__page-img" src="assets/case-jobey-full.jpg" alt="Jobey" /></div></div>
+          </div>
+          <div class="card__meta">
+            <div class="card__top"><span>05 · Jobey</span><span>+34% sign&#8209;ups ↗</span></div>
+            <div class="card__title">Landing page for a job&#8209;search app</div>
+            <div class="card__tags"><span class="chip">Web design</span><span class="chip">Landing</span></div>
+          </div>
+        </a>
+
+        <!-- 06 · Kirsan (web-design) -->
+        <a class="card card--shot" data-cat="web-design" href="cases/kirsan.html" style="text-decoration:none;color:inherit">
+          <div class="card__cover cov-grad-cool card__cover--bg" style="background-image:url('assets/case-kirsan-bg.jpg')">
+            <div class="shot"><div class="shot__view"><img class="shot__page-img" src="assets/case-kirsan-full.jpg" alt="Kirsan" /></div></div>
+          </div>
+          <div class="card__meta">
+            <div class="card__top"><span>06 · Kirsan</span><span>+28% leads ↗</span></div>
+            <div class="card__title">Website for a real&#8209;estate investment platform</div>
+            <div class="card__tags"><span class="chip">Web design</span><span class="chip">Fintech</span></div>
+          </div>
+        </a>
+
+        <!-- 07 · Mood Effex (web-design) -->
+        <a class="card card--shot" data-cat="web-design" href="cases/moodeffex.html" style="text-decoration:none;color:inherit">
+          <div class="card__cover cov-grad-warm card__cover--bg" style="background-image:url('assets/case-moodeffex-bg.jpg')">
+            <div class="shot"><div class="shot__view"><img class="shot__page-img" src="assets/case-moodeffex-full.jpg" alt="Mood Effex" /></div></div>
+          </div>
+          <div class="card__meta">
+            <div class="card__top"><span>07 · Mood Effex</span><span>+22% conv. ↗</span></div>
+            <div class="card__title">Landing page for mood&#8209;support supplements</div>
+            <div class="card__tags"><span class="chip">Healthcare</span><span class="chip">Supplements</span><span class="chip">Landing</span></div>
+          </div>
+        </a>
+
+        <!-- 08 · Naavudi (web-design) -->
+        <a class="card card--shot" data-cat="web-design" href="cases/naavudi.html" style="text-decoration:none;color:inherit">
+          <div class="card__cover cov-grad-mix card__cover--bg" style="background-image:url('assets/case-naavudi-bg.jpg')">
+            <div class="shot"><div class="shot__view"><img class="shot__page-img" src="assets/case-naavudi-full.jpg" alt="Naavudi" /></div></div>
+          </div>
+          <div class="card__meta">
+            <div class="card__top"><span>08 · Naavudi</span><span>+27% conv. ↗</span></div>
+            <div class="card__title">Landing page for a blood&#8209;sugar supplement</div>
+            <div class="card__tags"><span class="chip">Healthcare</span><span class="chip">Supplements</span><span class="chip">Landing</span></div>
+          </div>
+        </a>
+
+        <!-- 09 · Add some color (e-commerce) -->
+        <a class="card card--shot" data-cat="e-commerce" href="cases/addsomecolor.html" style="text-decoration:none;color:inherit">
+          <div class="card__cover cov-grad-cool card__cover--bg" style="background-image:url('assets/case-addsomecolor-bg.jpg')">
+            <div class="shot"><div class="shot__view"><img class="shot__page-img" src="assets/case-addsomecolor-full.jpg" alt="Add some color" /></div></div>
+          </div>
+          <div class="card__meta">
+            <div class="card__top"><span>09 · Add some color</span><span>+19% conv. ↗</span></div>
+            <div class="card__title">E&#8209;commerce for designer handbags</div>
+            <div class="card__tags"><span class="chip">E&#8209;commerce</span><span class="chip">Fashion</span><span class="chip">Bags</span></div>
+          </div>
+        </a>
+
+        <!-- 10 · Casmara (e-commerce) -->
+        <a class="card card--shot" data-cat="e-commerce" href="cases/casmara.html" style="text-decoration:none;color:inherit">
+          <div class="card__cover cov-grad-warm card__cover--bg" style="background-image:url('assets/case-casmara-bg.jpg')">
+            <div class="shot"><div class="shot__view"><img class="shot__page-img" src="assets/case-casmara-full.jpg" alt="Casmara" /></div></div>
+          </div>
+          <div class="card__meta">
+            <div class="card__top"><span>10 · Casmara</span><span>+24% AOV ↗</span></div>
+            <div class="card__title">E&#8209;commerce for skincare cosmetics</div>
+            <div class="card__tags"><span class="chip">E&#8209;commerce</span><span class="chip">Skincare</span><span class="chip">Beauty</span></div>
+          </div>
+        </a>
+
+        <!-- 11 · E-wallet (apps) -->
+        <a class="card card--app" data-cat="apps" href="cases/ewallet.html" style="text-decoration:none;color:inherit">
+          <div class="card__cover cov-grad-mix card__cover--bg" style="background-image:url('assets/case-ewallet-bg.jpg')">
+            <div class="phones">
+              <div class="phone phone--1"><img class="phone__img" src="assets/case-ewallet-01.jpg" alt="E-wallet — welcome" /></div>
+              <div class="phone phone--2"><img class="phone__img" src="assets/case-ewallet-02.jpg" alt="E-wallet — home" /></div>
+              <div class="phone phone--3"><img class="phone__img" src="assets/case-ewallet-03.jpg" alt="E-wallet — send review" /></div>
+            </div>
+          </div>
+          <div class="card__meta">
+            <div class="card__top"><span>11 · E&#8209;wallet</span><span>+45% activation ↗</span></div>
+            <div class="card__title">Mobile app for a digital wallet</div>
+            <div class="card__tags"><span class="chip">Mobile app</span><span class="chip">Fintech</span></div>
+          </div>
+        </a>
+
+        <!-- 12 · Clarity (apps) -->
+        <a class="card card--app" data-cat="apps" href="cases/clarity.html" style="text-decoration:none;color:inherit">
+          <div class="card__cover cov-grad-cool card__cover--bg" style="background-image:url('assets/case-chatbot-bg.jpg')">
+            <div class="phones">
+              <div class="phone phone--1"><img class="phone__img" src="assets/case-chatbot-01.jpg" alt="Clarity — screen 1" /></div>
+              <div class="phone phone--2"><img class="phone__img" src="assets/case-chatbot-01-1.jpg" alt="Clarity — screen 2" /></div>
+              <div class="phone phone--3"><img class="phone__img" src="assets/case-chatbot-02.jpg" alt="Clarity — screen 3" /></div>
+            </div>
+          </div>
+          <div class="card__meta">
+            <div class="card__top"><span>12 · Clarity</span><span>2.4× engagement ↗</span></div>
+            <div class="card__title">Mobile app for an AI assistant</div>
+            <div class="card__tags"><span class="chip">Mobile app</span><span class="chip">AI</span></div>
+          </div>
+        </a>
+
+        <!-- 13 · WordPath (apps) -->
+        <a class="card card--app" data-cat="apps" href="cases/wordpath.html" style="text-decoration:none;color:inherit">
+          <div class="card__cover cov-grad-warm card__cover--bg" style="background-image:url('assets/case-beginner-bg.jpg')">
+            <div class="phones">
+              <div class="phone phone--1"><img class="phone__img" src="assets/case-beginner-01.jpg" alt="WordPath — screen 1" /></div>
+              <div class="phone phone--2"><img class="phone__img" src="assets/case-beginner-02.jpg" alt="WordPath — screen 2" /></div>
+              <div class="phone phone--3"><img class="phone__img" src="assets/case-beginner-03.jpg" alt="WordPath — screen 3" /></div>
+            </div>
+          </div>
+          <div class="card__meta">
+            <div class="card__top"><span>13 · WordPath</span><span>+41% completion ↗</span></div>
+            <div class="card__title">Mobile app for vocabulary learning</div>
+            <div class="card__tags"><span class="chip">Mobile app</span><span class="chip">EdTech</span></div>
+          </div>
+        </a>
+
+        <!-- HIDDEN until case page is ready: 14 · Berga (redesign)
+        <article class="card card--shot" data-cat="redesign">
+          <div class="card__cover cov-grad-mix card__cover--bg" style="background-image:url('assets/case-begra-bg.jpg')">
+            <div class="shot"><div class="shot__view"><img class="shot__page-img" src="assets/case-begra-full.jpg" alt="Berga" /></div></div>
+          </div>
+          <div class="card__meta">
+            <div class="card__top"><span>14 · Berga</span><span>+62% inquiries ↗</span></div>
+            <div class="card__title">Website redesign for a B2B corporation</div>
+            <div class="card__tags"><span class="chip">Redesign</span><span class="chip">B2B</span></div>
+          </div>
+        </article>
+        -->
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT FORM (same as home) -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <header class="section__head">
+        <div class="section__kicker">
+          <span class="section__num">02</span>
+          <span class="section__kl">Contact</span>
+        </div>
+      </header>
+      <div class="contact__grid">
+        <div>
+          <h2 class="contact__title"><span style="white-space:nowrap">Let's <em>work</em></span><br /><span class="hl">together</span></h2>
+          <p class="contact__sub">Tell me a bit about your project — I'll get back to you within 24 hours.</p>
+          <div class="contact__direct">
+            <a class="c-link" href="mailto:iana6035@gmail.com"><span class="micro">email</span><span>iana6035@gmail.com</span><span class="arr">↗</span></a>
+            <a class="c-link" href="https://wa.me/380684706990" target="_blank" rel="noopener"><span class="micro">whatsapp</span><span>Message me</span><span class="arr">↗</span></a>
+          </div>
+        </div>
+        <form class="contact__form" id="brief-form" data-brief novalidate>
+          <div class="contact__fh">
+            <span class="micro">Start a brief</span>
+            <span class="micro" data-brief-status aria-live="polite">00 / 05</span>
+          </div>
+          <input type="text" name="_honey" class="field__hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <div class="field"><label class="field__label" for="brief-name">01  Your name</label><input id="brief-name" name="name" placeholder="Mei Lin" autocomplete="name" required aria-describedby="brief-name-err" /><p class="field__err" id="brief-name-err" hidden></p></div>
+          <div class="field"><label class="field__label" for="brief-email">02  Work email</label><input id="brief-email" type="email" name="email" placeholder="mei@company.co" autocomplete="email" inputmode="email" required aria-describedby="brief-email-err" /><p class="field__err" id="brief-email-err" hidden></p></div>
+          <div class="field">
+            <span class="field__label" id="brief-project-l">03  Project type</span>
+            <div class="chips" data-group="project" role="group" aria-labelledby="brief-project-l">
+              <button type="button" class="chip--sel" data-val="Web design">Web design</button>
+              <button type="button" class="chip--sel" data-val="E-commerce">E&#8209;commerce</button>
+              <button type="button" class="chip--sel" data-val="Mobile app">Mobile app</button>
+              <button type="button" class="chip--sel" data-val="Redesign">Redesign</button>
+              <button type="button" class="chip--sel" data-val="UX audit">UX audit</button>
+              <button type="button" class="chip--sel" data-val="Other">Other</button>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field__label" id="brief-budget-l">04  Budget (USD)</span>
+            <div class="chips" data-group="budget" role="group" aria-labelledby="brief-budget-l">
+              <button type="button" class="chip--sel" data-val="< 1k">&lt; 1k</button>
+              <button type="button" class="chip--sel" data-val="1-3k">1–3k</button>
+              <button type="button" class="chip--sel" data-val="3-5k">3–5k</button>
+              <button type="button" class="chip--sel" data-val="5k+">5k+</button>
+            </div>
+          </div>
+          <div class="field"><label class="field__label" for="brief-msg">05  About the problem</label><textarea id="brief-msg" name="message" rows="4" placeholder="What are you trying to make work?"></textarea></div>
+          <div class="contact__submit">
+            <span class="micro">Replies in 24h</span>
+            <button class="btn--send" type="submit"><span>Send the brief</span><span class="arr">→</span></button>
+          </div>
+          <p class="contact__error" data-brief-error role="alert" hidden>Couldn't send the brief. Please email me at <a href="mailto:iana6035@gmail.com">iana6035@gmail.com</a> — I'll reply within 24 hours.</p>
+          <p class="contact__legal">By sending, you agree to the <a href="privacy-policy.html">Privacy Policy</a>.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot__cols">
+    <div class="foot__col">
+      <span class="micro">Pages</span>
+      <ul>
+        <li><a href="index.html#work">Portfolio</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#about">About me</a></li>
+      </ul>
+    </div>
+    <div class="foot__col">
+      <span class="micro">Services</span>
+      <ul>
+        <li><a href="index.html#service-01">Web design</a></li>
+        <li><a href="index.html#service-02">E&#8209;commerce design</a></li>
+        <li><a href="index.html#service-03">Mobile app design</a></li>
+        <li><a href="index.html#service-04">UX/UI redesign</a></li>
+        <li><a href="index.html#service-05">UX audit &amp; optimization</a></li>
+      </ul>
+    </div>
+    <div class="foot__col">
+      <span class="micro">Elsewhere</span>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/yana-tkachuk-28390492/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://www.behance.net/iana60358ca5" target="_blank" rel="noopener">Behance ↗</a></li>
+        <li><a href="https://www.upwork.com/freelancers/~0127279904d4999194" target="_blank" rel="noopener">Upwork ↗</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__cookies">This site uses essential cookies only. See <a href="privacy-policy.html">Privacy Policy</a> for details.</div>
+  <div class="foot__meta">
+    <span>© 2026 · Yana — All rights reserved</span>
+    <span>Ukraine ↔ Remote</span>
+  </div>
+</footer>
+
+<script>
+  // Tab filtering
+  document.querySelectorAll('.tab').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const cat=btn.dataset.cat;
+      document.querySelectorAll('.tab').forEach(b=>b.classList.remove('tab--on'));
+      btn.classList.add('tab--on');
+      document.querySelectorAll('.card').forEach(card=>{
+        const show=(cat==='all'||card.dataset.cat===cat);
+        card.style.display=show?'':'none';
+      });
+    });
+  });
+
+  // Chip selection (project / budget)
+  document.querySelectorAll('.chips').forEach(group=>{
+    group.querySelectorAll('button').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        group.querySelectorAll('button').forEach(b=>b.classList.remove('chip--on'));
+        btn.classList.add('chip--on');
+      });
+    });
+  });
+
+  // Field focus state
+  document.querySelectorAll('.field input, .field textarea').forEach(el=>{
+    el.addEventListener('focus',()=>el.closest('.field').classList.add('field--focus'));
+    el.addEventListener('blur',()=>el.closest('.field').classList.remove('field--focus'));
+  });
+</script>
+
+<script src="assets/brief-form.js" defer></script>
+<script src="assets/nav-menu.js" defer></script>
+</body>
+</html>

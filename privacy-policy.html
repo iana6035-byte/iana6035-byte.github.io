@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Privacy Policy — Yana Tkachuk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#F5F1E8;
+    --paper-2:#EEEAE0;
+    --ink:#0E0F12;
+    --ink-2:#3A3D45;
+    --ink-3:#6B6F78;
+    --lime:#C6F24C;
+    --rule:rgba(14,15,18,.12);
+    --sans:"Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --body:"Inter", ui-sans-serif, system-ui, sans-serif;
+    --mono:"JetBrains Mono", ui-monospace, monospace;
+
+    --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+    --space-5:20px; --space-6:24px; --space-7:28px; --space-8:32px;
+    --space-9:40px; --space-10:48px;
+
+    --r-pill:999px;
+    --fw-semibold:600; --fw-bold:700;
+    --text-caption:0.75rem; --text-body1:1rem; --text-body2:0.875rem;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:var(--body);font-weight:400;line-height:1.65;background:var(--paper);color:var(--ink);font-size:16px;-webkit-font-smoothing:antialiased;padding-top:96px}
+
+  /* =================== NAV =================== */
+  .nav{position:fixed;top:var(--space-3);left:var(--space-3);right:var(--space-3);display:flex;align-items:center;justify-content:space-between;padding:var(--space-4) var(--space-3) var(--space-4) var(--space-5);background:var(--ink);color:var(--paper);border-radius:var(--r-pill);z-index:40;box-shadow:0 10px 40px -20px rgba(0,0,0,.5)}
+  .nav__logo{display:inline-flex;align-items:center;gap:var(--space-3);font-family:var(--sans);font-weight:var(--fw-bold);font-size:18px;letter-spacing:-.01em;color:var(--paper);text-decoration:none;background:transparent;border:0;padding:0}
+  .nav__spark{width:24px;height:24px;border-radius:50%;background:var(--lime);display:inline-flex;align-items:center;justify-content:center;color:var(--ink);font-size:14px;animation:spin 10s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .nav__pills{display:inline-flex;gap:2px;padding:var(--space-1);background:rgba(255,255,255,.08);border-radius:var(--r-pill)}
+  .nav__pill{padding:var(--space-2) var(--space-5);border-radius:var(--r-pill);font-size:var(--text-body1);font-weight:var(--fw-medium);color:rgba(255,255,255,.85);text-decoration:none;transition:background .15s ease,color .15s ease}
+  .nav__pill:hover{background:var(--lime);color:var(--ink)}
+  .nav__right{display:inline-flex;align-items:center;gap:var(--space-3)}
+  .nav__cta{display:inline-flex;align-items:center;gap:var(--space-2);padding:var(--space-3) var(--space-3) var(--space-3) var(--space-5);border-radius:var(--r-pill);background:var(--lime);color:var(--ink);font-weight:var(--fw-semibold);font-size:var(--text-body1);text-decoration:none;transition:transform .15s ease}
+  .nav__cta:hover{transform:translateY(-1px)}
+  .nav__cta .arr{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--lime);display:inline-flex;align-items:center;justify-content:center;font-size:var(--text-body1)}
+
+  /* =================== CONTENT =================== */
+  .wrap{max-width:760px;margin:0 auto;padding:var(--space-10) var(--space-6) var(--space-10)}
+  .updated{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);margin:0 0 var(--space-3)}
+  h1{font-family:var(--sans);font-weight:700;font-size:44px;line-height:1.05;letter-spacing:-.02em;margin:0 0 var(--space-5)}
+  .lede{font-size:18px;color:var(--ink-2);margin:0 0 var(--space-8)}
+  h2{font-family:var(--sans);font-weight:600;font-size:22px;line-height:1.2;letter-spacing:-.01em;margin:var(--space-9) 0 var(--space-3)}
+  p{margin:0 0 var(--space-4);color:var(--ink-2)}
+  ul{margin:0 0 var(--space-4);padding-left:20px;color:var(--ink-2)}
+  ul li{margin-bottom:var(--space-2)}
+  strong{color:var(--ink);font-weight:600}
+  .wrap a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+  .wrap a:hover{color:var(--ink-2)}
+
+  /* =================== FOOTER =================== */
+  .foot{background:var(--ink);color:var(--paper);padding:var(--space-10) var(--space-7) var(--space-5)}
+  .foot__cols{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;gap:var(--space-8);padding-bottom:var(--space-10);border-bottom:1px solid rgba(255,255,255,.12)}
+  .foot__col{display:flex;flex-direction:column;gap:var(--space-3)}
+  .foot .micro{font-family:var(--mono);font-size:var(--text-caption);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+  .foot__col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:var(--space-2);font-size:var(--text-body1)}
+  .foot__col ul li{cursor:pointer;opacity:.85;transition:all .15s ease}
+  .foot__col ul li:hover{opacity:1;color:var(--lime);padding-left:var(--space-1)}
+  .foot__col ul li a{color:inherit;text-decoration:none;display:block}
+  .foot__meta{max-width:1400px;margin:0 auto;display:flex;justify-content:space-between;padding:var(--space-5) 0 var(--space-8);font-family:var(--mono);font-size:var(--text-caption);text-transform:uppercase;letter-spacing:.06em;color:rgba(255,255,255,.5)}
+
+  @media (max-width:640px){
+    .nav{padding:var(--space-3)}
+    .nav__pills{display:none}
+    h1{font-size:32px}
+    .foot__cols{grid-template-columns:1fr 1fr}
+    .foot__meta{flex-direction:column;gap:var(--space-2)}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav__logo" href="index.html"><span class="nav__spark">✳</span><span>Yana</span></a>
+  <div class="nav__pills">
+    <a class="nav__pill" href="cases.html">Works</a>
+    <a class="nav__pill" href="index.html#services">Services</a>
+    <a class="nav__pill" href="index.html#about">About me</a>
+  </div>
+  <div class="nav__right">
+    <a class="nav__cta" href="index.html#contact">
+      <span>Start a project</span>
+      <span class="arr">→</span>
+    </a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <p class="updated">Last updated · June 2026</p>
+  <h1>Privacy Policy</h1>
+  <p class="lede">This Privacy Policy explains how I, Yana Tkachuk, collect, use, and protect information you provide through this website.</p>
+
+  <h2>Who I am</h2>
+  <p>I'm Yana Tkachuk, an independent UI/UX designer based in Ukraine, working remotely with clients worldwide. You can reach me at <a href="mailto:iana6035@gmail.com">iana6035@gmail.com</a>.</p>
+
+  <h2>What I collect</h2>
+  <p>I only collect information you explicitly provide through the contact form on this site:</p>
+  <ul>
+    <li><strong>Name</strong> — to address you personally in my reply.</li>
+    <li><strong>Email address</strong> — to respond to your inquiry.</li>
+    <li><strong>Project type and budget range</strong> — to understand the scope of your request.</li>
+    <li><strong>Message</strong> — to understand the problem you'd like help with.</li>
+  </ul>
+  <p>I do not use third-party analytics, advertising trackers, or social media pixels at this time.</p>
+
+  <h2>How I use your information</h2>
+  <p>I use the information only to respond to your inquiry and discuss a potential engagement. I do not:</p>
+  <ul>
+    <li>Send marketing emails or newsletters.</li>
+    <li>Share, sell, or rent your data to third parties.</li>
+    <li>Use your data for any purpose other than direct communication with you.</li>
+  </ul>
+
+  <h2>Where your data is stored</h2>
+  <p>When you submit the contact form, your message is delivered to my email inbox (<a href="mailto:iana6035@gmail.com">iana6035@gmail.com</a>, hosted by Google) and stored there for as long as the conversation requires.</p>
+  <p>If I add a third-party form-processing service (for example, Formspree) in the future, I will update this policy to reflect that change.</p>
+
+  <h2>Cookies</h2>
+  <p>This site uses only essential cookies required for basic functionality. I do not use tracking, analytics, or advertising cookies.</p>
+
+  <h2>Your rights</h2>
+  <p>If you are a resident of the European Union, the United Kingdom, or California, you have the right to:</p>
+  <ul>
+    <li>Access the personal data I hold about you.</li>
+    <li>Request corrections or updates.</li>
+    <li>Request deletion of your data.</li>
+    <li>Object to processing.</li>
+  </ul>
+  <p>To exercise any of these rights, email me at <a href="mailto:iana6035@gmail.com">iana6035@gmail.com</a> and I will respond within 30 days.</p>
+
+  <h2>Updates to this policy</h2>
+  <p>I may update this policy as the site evolves — for example, when I connect the contact form to a third-party service or add analytics. The "Last updated" date at the top reflects the most recent change.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy? Email me at <a href="mailto:iana6035@gmail.com">iana6035@gmail.com</a>.</p>
+</main>
+
+<footer class="foot">
+  <div class="foot__cols">
+    <div class="foot__col">
+      <span class="micro">Pages</span>
+      <ul>
+        <li><a href="index.html#work">Portfolio</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#about">About me</a></li>
+      </ul>
+    </div>
+    <div class="foot__col">
+      <span class="micro">Services</span>
+      <ul>
+        <li><a href="index.html#service-01">Web design</a></li>
+        <li><a href="index.html#service-02">E&#8209;commerce design</a></li>
+        <li><a href="index.html#service-03">Mobile app design</a></li>
+        <li><a href="index.html#service-04">UX/UI redesign</a></li>
+        <li><a href="index.html#service-05">UX audit &amp; optimization</a></li>
+      </ul>
+    </div>
+    <div class="foot__col">
+      <span class="micro">Elsewhere</span>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/yana-tkachuk-28390492/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        <li><a href="https://www.behance.net/iana60358ca5" target="_blank" rel="noopener">Behance ↗</a></li>
+        <li><a href="https://www.upwork.com/freelancers/~0127279904d4999194" target="_blank" rel="noopener">Upwork ↗</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot__meta">
+    <span>© 2026 · Yana — All rights reserved</span>
+    <span>Ukraine ↔ Remote</span>
+  </div>
+</footer>
+
+<script src="assets/nav-menu.js" defer></script>
+</body>
+</html>
