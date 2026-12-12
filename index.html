@@ -1209,7 +1209,7 @@ function About() {
 
 function Contact() {
   // Same logic as assets/brief-form.js (static pages) — keep both in sync.
-  const ENDPOINT = "https://formsubmit.co/ajax/iana6035@gmail.com";
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbwibw1wvZ8Rzuyqv_veOduloSLFrVit9ar8qACSUvQ2q4ntVSOHVqoZ-ekhvLWuoHzY/exec"; // Google Apps Script → Sheet + email
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
   const empty = { name: "", email: "", project: "", budget: "", msg: "", _honey: "" };
   const [form, setForm] = useState(empty);
@@ -1247,20 +1247,22 @@ function Contact() {
     };
     if (form._honey) { done(); return; }
     setState("sending");
+    const ctrl = new AbortController();
+    const abortTimer = setTimeout(() => ctrl.abort(), 20000);
     fetch(ENDPOINT, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      headers: { "Content-Type": "text/plain;charset=utf-8" }, // no CORS preflight
+      signal: ctrl.signal,
       body: JSON.stringify({
         name: form.name.trim(), email: form.email.trim(),
         project: form.project || "—", budget: form.budget || "—", message: form.msg.trim() || "—",
-        page: location.href,
-        _subject: "New brief from " + form.name.trim(), _replyto: form.email.trim(),
-        _template: "table", _captcha: "false"
+        page: location.href
       })
     }).
     then((r) => r.json()).
     then((d) => {if (String(d.success) !== "true") throw new Error(d.message || "failed");done();}).
-    catch(() => setState("error"));
+    catch(() => setState("error")).
+    finally(() => clearTimeout(abortTimer));
   };
   const fld = (lab, k, ph, extra = {}) =>
   <div className={"field " + (focus === k ? "field--focus " : "") + (errors[k] ? "field--error" : "")}>

@@ -1,9 +1,10 @@
 /* Contact "brief" form — shared by all static pages (cases.html, cases/*.html).
    index.html has the same logic inside its React <Contact> component — keep both in sync.
-   Sends via FormSubmit (free, no account): first submission triggers an
-   "Activate form" email to the inbox below; after activation briefs arrive normally. */
+   Sends to Google Apps Script (workspace/google-apps-script/brief-to-sheet.gs):
+   each brief is added to the "Briefs" Google Sheet + emailed to iana6035@gmail.com.
+   text/plain body = no CORS preflight (Apps Script can't answer one). */
 (function () {
-  var ENDPOINT = 'https://formsubmit.co/ajax/iana6035@gmail.com';
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwibw1wvZ8Rzuyqv_veOduloSLFrVit9ar8qACSUvQ2q4ntVSOHVqoZ-ekhvLWuoHzY/exec';
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
   document.querySelectorAll('form[data-brief]').forEach(init);
@@ -84,20 +85,19 @@
       btn.setAttribute('aria-busy', 'true');
       btnLabel.textContent = 'Sending…';
 
+      var ctrl = new AbortController();
+      var abortTimer = setTimeout(function () { ctrl.abort(); }, 20000);
       fetch(ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        signal: ctrl.signal,
         body: JSON.stringify({
           name: name.value.trim(),
           email: email.value.trim(),
           project: sel.project || '—',
           budget: sel.budget || '—',
           message: msg.value.trim() || '—',
-          page: location.href,
-          _subject: 'New brief from ' + name.value.trim(),
-          _replyto: email.value.trim(),
-          _template: 'table',
-          _captcha: 'false'
+          page: location.href
         })
       })
         .then(function (r) { return r.json(); })
@@ -110,6 +110,7 @@
           errBox.hidden = false;
         })
         .finally(function () {
+          clearTimeout(abortTimer);
           btn.disabled = false;
           btn.removeAttribute('aria-busy');
         });

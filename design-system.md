@@ -234,7 +234,7 @@ Reference-документ з токенами проєкту. Усі стилі
 
 Однакова на всіх сторінках. Логіка: `index.html` → React `Contact`; решта сторінок → `assets/brief-form.js` (форма з `data-brief`). Міняти обидва місця синхронно.
 
-- **Відправка:** FormSubmit AJAX → `iana6035@gmail.com` (безкоштовно, без акаунта). Перша заявка з живого домену надсилає лист «Activate form» — треба підтвердити. Honeypot-поле `_honey` (`.field__hp`).
+- **Відправка:** Google Apps Script web app (`workspace/google-apps-script/brief-to-sheet.gs`) → рядок у Google-таблиці «Briefs» + лист на `iana6035@gmail.com`. POST з `Content-Type: text/plain` (без CORS preflight), таймаут 20 с → стан помилки. Honeypot-поле `_honey` (`.field__hp`). URL однаковий у `index.html` (Contact) і `assets/brief-form.js`; після нового «Нового розгортання» URL змінюється — оновити в обох.
 - **Обовʼязкові поля:** name, email (перевірка формату). Решта опційні.
 - **Стани поля:** default → `.field--focus` (нижня лінія `--lime`) → `.field--error` (лінія й label `--error` #FF5A5F, текст помилки `.field__err` mono caption під полем). Помилка знімається під час введення.
 - **Стани кнопки:** «Send the brief →» → «Sending…» (disabled, `aria-busy`) → «Thanks — talk soon ✓» (6 с, форма очищується, статус «✓ SENT»).
