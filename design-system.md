@@ -289,3 +289,15 @@ Source: Yana's `mobile_390_ux_review.pdf`. Only phone styles changed (≤640px);
 - **Case pages (shared):** hero title `clamp(32px,10vw,44px)`, decision titles `clamp(24px,7.5vw,28px)`; Project impact 2×2 with smaller padding, and **1 column ≤400px** (inner dividers only).
 
 QA done: no horizontal scroll on all 15 pages at 320/375/390/430 (+ index at 360/414/768); accordion toggles with aria-expanded; menu opens aligned with header. Not done: real iOS Safari test, WCAG contrast measurement.
+
+### Mobile 390 — round 2 (2026-12-13, Yana's iPhone notes)
+- **Hero:** «Available for projects» tag hidden on ≤640; «UX audit» chip goes first (`order:-1`) → 3 chips in row 1.
+- **Services (≤640):** blurb aligns with the number column — areas `"n name toggle" "blurb blurb blurb"`.
+- **Section rhythm (≤640, whole site):** every gap between sections = **84px** (section padding 64 top / 20 bottom). Applies to index sections, case pages (`.case-hero` bottom 20, `.case-block` 64/20) and cases.html grid → contact.
+- **Case card metric = lime pill on ALL breakpoints** (index + cases.html base CSS): lime bg, 1px ink border, pill radius, `2px 8px`, regular weight (not bold), `white-space:nowrap`.
+- **Case cards ≤640** now live in `assets/mobile-shared.css` (shared by index + cases.html): title 17/22 (By Levels fits one line at 390), app cover 16:10 with all 3 phones fully visible (phone height = cover − 8px, middle one raised 8px).
+
+### Logo mark (2026-12-13)
+- `.nav__spark` = 24px lime circle + inline **SVG «Y» monogram** (16px, ink stroke 2.6, round caps), `aria-hidden`. No rotation.
+- Replaced the `✳` character: iOS rendered it as a green emoji square (mobile ≠ desktop), and the asterisk read as the Claude logo.
+- Same markup on all 15 pages — copy from index.html (`<path d="M7 6.5l5 6 5-6M12 12.5v5.5"/>`).

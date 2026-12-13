@@ -142,9 +142,9 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
   width:24px;height:24px;border-radius:50%;
   background:var(--lime);
   display:inline-flex;align-items:center;justify-content:center;
-  color:var(--ink);font-size:var(--text-body2);
-  animation:spin 10s linear infinite;
+  color:var(--ink);
 }
+.nav__spark svg{width:16px;height:16px;display:block}
 @keyframes spin{to{transform:rotate(360deg)}}
 .nav__pills{display:inline-flex;gap:2px;padding:var(--space-1);background:rgba(255,255,255,.08);border-radius:var(--r-pill)}
 .nav__pill{
@@ -359,7 +359,9 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
   border-top:1.5px solid var(--ink);
   display:flex;flex-direction:column;gap:var(--space-2);
 }
-.card__top{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:var(--text-caption);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.card__top{display:flex;justify-content:space-between;align-items:center;gap:var(--space-2);font-family:var(--mono);font-size:var(--text-caption);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+/* Metric label — lime pill on every breakpoint, regular weight */
+.card__top span:last-child{background:var(--lime);color:var(--ink);padding:2px var(--space-2);border-radius:var(--r-pill);border:1px solid var(--ink);white-space:nowrap}
 .card__title{font-family:var(--sans);font-weight:var(--fw-semibold);font-size:var(--text-h6);line-height:1.15;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
 .card__tags{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-1)}
 .chip{
@@ -875,7 +877,8 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
   .hero__top{padding:var(--space-4) 0;gap:var(--space-3)}
   .breadcrumb{gap:6px}
   .breadcrumb button{padding:6px var(--space-3);font-size:var(--text-caption);letter-spacing:.05em}
-  .tag{font-size:var(--text-caption);padding:6px var(--space-3)}
+  .hero__top > .tag--ink{display:none}
+  .breadcrumb button:last-child{order:-1}
   .hero__title{margin-top:var(--space-6);font-size:min(48px,12.4vw);line-height:1.04;letter-spacing:-.03em}
   .hero__title .row{gap:0 var(--space-3)}
   .hero__title .convert{padding:0 var(--space-2) 2px;margin:0;transform:rotate(-1deg);line-height:1.04}
@@ -892,26 +895,15 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
   .section__title h2{font-size:32px;line-height:36px;text-wrap:balance}
 
   /* Selected work — 1 card per row, 16:10 previews */
-  .work{padding-top:var(--space-12);padding-bottom:var(--space-12)}
-  .work__grid{grid-template-columns:1fr;gap:var(--space-4)}
-  .card{min-height:0}
-  .card:hover{transform:none;box-shadow:none}
-  .card--shot .card__cover{min-height:0;padding:var(--space-5) var(--space-6)}
-  .shot__view{height:auto;aspect-ratio:16/10}
-  .card--app .card__cover{min-height:0;aspect-ratio:16/10;padding:var(--space-6) var(--space-5) 0;align-items:flex-start}
-  .phones{gap:var(--space-4)}
-  .phone{max-width:96px}
-  .card__meta{padding:var(--space-4);gap:var(--space-2)}
-  .card__top{font-size:var(--text-caption)}
-  .card__top span:last-child{background:var(--lime);color:var(--ink);padding:2px var(--space-2);border-radius:var(--r-pill);border:1px solid var(--ink);font-weight:var(--fw-semibold)}
-  .card__title{font-size:18px;line-height:24px}
+  /* Section rhythm: 64 top + 20 bottom → every gap between sections = 84px (same as Hero → Portfolio) */
+  .work,.services,.about{padding-top:var(--space-12);padding-bottom:var(--space-5)}
+  /* Card rules live in assets/mobile-shared.css (identical on index + cases.html) */
   .work__more{margin-top:var(--space-8)}
 
   /* Services — 350 wide, padded rows, one-column drawer */
-  .services{padding-top:var(--space-12);padding-bottom:var(--space-12)}
   .service__row{
     grid-template-columns:24px minmax(0,1fr) 40px;
-    grid-template-areas:"n name toggle" ". blurb blurb";
+    grid-template-areas:"n name toggle" "blurb blurb blurb";
     gap:0 var(--space-3);min-height:64px;padding:var(--space-3) var(--space-4)
   }
   .service__n{grid-area:n}
@@ -926,7 +918,6 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
   .svc-cta{align-self:stretch;justify-content:space-between;min-height:48px;padding:var(--space-3) var(--space-5)}
 
   /* About */
-  .about{padding-top:var(--space-12);padding-bottom:var(--space-12)}
   .about__grid{gap:var(--space-6);padding:var(--space-2) 0 0}
   .portrait__sticker{width:72px;height:72px;font-size:var(--text-h6);bottom:var(--space-4);right:var(--space-4)}
   .about__lede{font-size:28px;line-height:32px;max-width:none}
@@ -1010,7 +1001,7 @@ function Nav({ scrollTo }) {
   return (
     <nav className="nav" style={{ padding: "var(--space-4) var(--space-3) var(--space-4) var(--space-5)", fontWeight: "100" }}>
       <button className="nav__logo" onClick={() => scrollTo("top")}>
-        <span className="nav__spark">✳</span>
+        <span className="nav__spark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round"><path d="M7 6.5l5 6 5-6M12 12.5v5.5" /></svg></span>
         <span>Yana</span>
       </button>
       <div className="nav__pills">

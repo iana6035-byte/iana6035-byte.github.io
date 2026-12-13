@@ -1,6 +1,26 @@
 /* Phone (≤640px) rules for components repeated on EVERY page: contact block + brief form + footer.
    Linked after each page's own <style>, so it overrides the inline copies. Mobile review 2026-12-13 — see design-system.md → "Mobile 390". */
 @media (max-width:640px){
+  /* Section rhythm — every gap between page sections = 84px (64 top + 20 bottom), same as index Hero → Portfolio */
+  .case-hero{padding-bottom:var(--space-5)}
+  .case-block,.case-block--tight{padding:var(--space-12) 0 var(--space-5)}
+  .cases-grid{padding-bottom:var(--space-5)}
+  .cases-grid .work__grid{padding-bottom:0}
+
+  /* Case cards (index Selected work + cases.html) — 1 per row, 16:10 previews */
+  .work__grid{grid-template-columns:1fr;gap:var(--space-4)}
+  .card{min-height:0}
+  .card:hover{transform:none;box-shadow:none}
+  .card--shot .card__cover{min-height:0;padding:var(--space-5) var(--space-6)}
+  .shot__view{height:auto;aspect-ratio:16/10}
+  /* App card: all three phones fully visible inside the 16:10 cover */
+  .card--app .card__cover{min-height:0;aspect-ratio:16/10;padding:var(--space-6) var(--space-5) var(--space-4);align-items:stretch}
+  .phones{gap:var(--space-4);height:100%;align-items:flex-end}
+  .phone{flex:0 0 auto;height:calc(100% - var(--space-2));width:auto;max-width:none}
+  .phone--2{transform:translateY(calc(-1 * var(--space-2)))}
+  .card__meta{padding:var(--space-4);gap:var(--space-2)}
+  .card__title{font-size:17px;line-height:22px}
+
   /* Contact */
   .contact{padding-top:var(--space-12);padding-bottom:var(--space-12)}
   .contact__grid{gap:var(--space-8);padding:var(--space-2) 0 0}

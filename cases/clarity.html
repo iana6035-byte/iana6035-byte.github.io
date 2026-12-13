@@ -38,7 +38,8 @@
   /* ============== NAV (identical to home) ============== */
   .nav{position:fixed;top:var(--space-3);left:var(--space-3);right:var(--space-3);display:flex;align-items:center;justify-content:space-between;padding:var(--space-4) var(--space-3) var(--space-4) var(--space-5);background:var(--ink);color:var(--paper);border-radius:var(--r-pill);z-index:40;box-shadow:0 10px 40px -20px rgba(0,0,0,.5)}
   .nav__logo{display:inline-flex;align-items:center;gap:var(--space-3);font-family:var(--sans);font-weight:var(--fw-bold);font-size:var(--text-body-lg);letter-spacing:-.01em;color:var(--paper);text-decoration:none;background:transparent;border:0;padding:0}
-  .nav__spark{width:24px;height:24px;border-radius:50%;background:var(--lime);display:inline-flex;align-items:center;justify-content:center;color:var(--ink);font-size:var(--text-body2);animation:spin 10s linear infinite}
+  .nav__spark{width:24px;height:24px;border-radius:50%;background:var(--lime);display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
+  .nav__spark svg{width:16px;height:16px;display:block}
   @keyframes spin{to{transform:rotate(360deg)}}
   .nav__pills{display:inline-flex;gap:2px;padding:var(--space-1);background:rgba(255,255,255,.08);border-radius:var(--r-pill)}
   .nav__pill{padding:var(--space-2) var(--space-5);border-radius:var(--r-pill);font-size:var(--text-body1);font-weight:var(--fw-medium);color:rgba(255,255,255,.85);text-decoration:none;transition:background .15s ease,color .15s ease}
@@ -269,7 +270,7 @@
 <body>
 
 <nav class="nav">
-  <a class="nav__logo" href="../index.html"><span class="nav__spark">✳</span><span>Yana</span></a>
+  <a class="nav__logo" href="../index.html"><span class="nav__spark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6.5l5 6 5-6M12 12.5v5.5"/></svg></span><span>Yana</span></a>
   <div class="nav__pills">
     <a class="nav__pill" href="../cases.html">Works</a>
     <a class="nav__pill" href="../index.html#services">Services</a>
