@@ -578,7 +578,9 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
 .service__row{
   display:grid;grid-template-columns:60px 320px 1fr 52px;
   align-items:center;gap:var(--space-6);padding:var(--space-6) var(--space-4);
+  width:100%;text-align:left;
 }
+.service__row:focus-visible{outline:2px solid var(--cobalt);outline-offset:-2px;border-radius:var(--r-sm)}
 .service__n{font-family:var(--mono);font-size:var(--text-caption);color:var(--ink-3)}
 .service--open .service__n{color:var(--ink)}
 .service__name{font-family:var(--sans);font-weight:var(--fw-bold);font-size:2.5rem;letter-spacing:-.02em;line-height:1}
@@ -862,43 +864,88 @@ em{font-family:var(--serif);font-style:italic;font-weight:400}
   .foot__cols{grid-template-columns:1fr 1fr}
 }
 
-/* Phone ≤ 640px */
+/* Phone ≤ 640px — mobile review 2026-12-13 (design-system.md → "Mobile 390"). 390 viewport: 20px margins, 350 content. */
 @media (max-width:640px){
-  .nav{top:var(--space-2);left:var(--space-2);right:var(--space-2);padding:var(--space-2) var(--space-2) var(--space-2) var(--space-3)}
-  .nav__cta span:first-child{display:none}
-  .nav__cta{padding:var(--space-2)}
-  .nav__logo span:last-child{font-size:var(--text-body1)}
-  .wrap{padding:0 var(--space-4)}
+  /* Header is set by assets/nav-menu.js (identical on every page). */
+  .wrap{padding:0 var(--space-5)}
+  .hero,.work,.services,.about,.contact{padding-left:0;padding-right:0}
 
-  .hero{padding:var(--space-11) var(--space-4) var(--space-5)}
-  .hero__top{padding:var(--space-4) 0}
-  .hero__title{margin-top:var(--space-7);letter-spacing:-.025em;font-size:min(var(--text-display),18vw)}
-  .hero__title .row{gap:var(--space-3)}
-  .hero__title .convert{padding:0 var(--space-3) var(--space-1);transform:rotate(-1deg)}
-
-  .breadcrumb{gap:var(--space-2)}
-  .breadcrumb button{padding:var(--space-2) var(--space-3);font-size:var(--text-caption);letter-spacing:.05em}
-  .tag{font-size:var(--text-caption);padding:var(--space-2) var(--space-3)}
-
-  .hero__foot{margin-top:var(--space-8)}
-  .hero__intro p{font-size:var(--text-body1)}
-  .hero__stats{flex-direction:column;gap:var(--space-4);align-items:flex-start}
-  .stat__n{font-size:var(--text-h4)}
-
+  /* Hero */
+  .hero{padding-top:var(--space-12);padding-bottom:var(--space-5)}
+  .hero__top{padding:var(--space-4) 0;gap:var(--space-3)}
+  .breadcrumb{gap:6px}
+  .breadcrumb button{padding:6px var(--space-3);font-size:var(--text-caption);letter-spacing:.05em}
+  .tag{font-size:var(--text-caption);padding:6px var(--space-3)}
+  .hero__title{margin-top:var(--space-6);font-size:min(48px,12.4vw);line-height:1.04;letter-spacing:-.03em}
+  .hero__title .row{gap:0 var(--space-3)}
+  .hero__title .convert{padding:0 var(--space-2) 2px;margin:0;transform:rotate(-1deg);line-height:1.04}
+  .hero__foot{margin-top:var(--space-6);padding-top:var(--space-5);gap:var(--space-6)}
+  .hero__intro p{font-size:var(--text-body1);line-height:24px}
+  .hero__stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-3)}
+  .stat__n{font-size:32px}
+  .stat__l{font-size:11px;letter-spacing:.06em;line-height:16px}
   .hero__marquee{font-size:var(--text-body-lg);padding:var(--space-3) 0;margin-top:var(--space-6)}
   .marquee{gap:var(--space-7);animation-duration:22s}
 
-  .service__row{grid-template-columns:28px minmax(0,1fr) 40px;gap:var(--space-3);padding:var(--space-5) 0}
-  .service__name{font-size:var(--text-h4);overflow-wrap:anywhere}
-  .service__toggle{width:40px;height:40px}
-  .service__drawerInner,.service__drawerInner--work{padding:0 0 var(--space-6)}
+  /* Section heads */
+  .section__head{padding:var(--space-6) 0 var(--space-6)}
+  .section__title h2{font-size:32px;line-height:36px;text-wrap:balance}
 
-  .foot__cols{flex-wrap:wrap;gap:var(--space-7) var(--space-8)}
+  /* Selected work — 1 card per row, 16:10 previews */
+  .work{padding-top:var(--space-12);padding-bottom:var(--space-12)}
+  .work__grid{grid-template-columns:1fr;gap:var(--space-4)}
+  .card{min-height:0}
+  .card:hover{transform:none;box-shadow:none}
+  .card--shot .card__cover{min-height:0;padding:var(--space-5) var(--space-6)}
+  .shot__view{height:auto;aspect-ratio:16/10}
+  .card--app .card__cover{min-height:0;aspect-ratio:16/10;padding:var(--space-6) var(--space-5) 0;align-items:flex-start}
+  .phones{gap:var(--space-4)}
+  .phone{max-width:96px}
+  .card__meta{padding:var(--space-4);gap:var(--space-2)}
+  .card__top{font-size:var(--text-caption)}
+  .card__top span:last-child{background:var(--lime);color:var(--ink);padding:2px var(--space-2);border-radius:var(--r-pill);border:1px solid var(--ink);font-weight:var(--fw-semibold)}
+  .card__title{font-size:18px;line-height:24px}
+  .work__more{margin-top:var(--space-8)}
 
-  .work{padding:var(--space-9) var(--space-4)}
-  .work__grid{grid-template-columns:1fr}
+  /* Services — 350 wide, padded rows, one-column drawer */
+  .services{padding-top:var(--space-12);padding-bottom:var(--space-12)}
+  .service__row{
+    grid-template-columns:24px minmax(0,1fr) 40px;
+    grid-template-areas:"n name toggle" ". blurb blurb";
+    gap:0 var(--space-3);min-height:64px;padding:var(--space-3) var(--space-4)
+  }
+  .service__n{grid-area:n}
+  .service__name{grid-area:name;font-size:22px;line-height:26px}
+  .service__toggle{grid-area:toggle;width:40px;height:40px}
+  .service__blurb{grid-area:blurb}
+  .service--open .service__blurb{display:block;margin-top:var(--space-2);font-size:var(--text-body2);line-height:20px;color:var(--ink-2)}
+  .service__drawerInner,.service__drawerInner--work{grid-template-columns:1fr 1fr;gap:var(--space-4);padding:0 var(--space-4) var(--space-5)}
+  .svc-col:first-child,.svc-col:last-child{grid-column:1 / -1}
+  .svc-col ul{columns:1;line-height:20px;display:flex;flex-direction:column;gap:6px}
+  .svc-big{font-size:var(--text-h5)}
+  .svc-cta{align-self:stretch;justify-content:space-between;min-height:48px;padding:var(--space-3) var(--space-5)}
+
+  /* About */
+  .about{padding-top:var(--space-12);padding-bottom:var(--space-12)}
+  .about__grid{gap:var(--space-6);padding:var(--space-2) 0 0}
+  .portrait__sticker{width:72px;height:72px;font-size:var(--text-h6);bottom:var(--space-4);right:var(--space-4)}
+  .about__lede{font-size:28px;line-height:32px;max-width:none}
+  .about__lede .hl{line-height:1}
+  .about__copy{gap:var(--space-3)}
+  .about__copy p{line-height:24px}
+  .about__stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:var(--space-5)}
+  .bstat,.bstat:nth-child(2),.bstat:last-child{padding:var(--space-4) var(--space-2);border-bottom:0;border-right:1px solid var(--rule);gap:var(--space-1)}
+  .bstat:first-child{padding-left:0}
+  .bstat:last-child{border-right:0;padding-right:0}
+  .bstat--alt{padding:var(--space-4) var(--space-3)!important;margin:0}
+  .bstat__n{font-size:32px}
+  .bstat__l{font-size:var(--text-caption);line-height:16px;margin-top:var(--space-1)}
+  .bstat__note{font-size:11px;line-height:14px;letter-spacing:.03em}
+
+  /* Contact form + footer phone rules live in assets/mobile-shared.css (shared by every page). */
 }
     </style>
+    <link rel="stylesheet" href="assets/mobile-shared.css" />
   </head>
   <body>
     <div id="root"></div>
@@ -1141,14 +1188,14 @@ function Services() {
 
         <div className="service__list">
           {SERVICES.map((s, i) =>
-          <button key={s.n} className={"service " + (open === i ? "service--open" : "")} onClick={() => setOpen(open === i ? -1 : i)}>
-              <div className="service__row">
+          <div key={s.n} className={"service " + (open === i ? "service--open" : "")}>
+              <button type="button" className="service__row" id={"svc-head-" + i} aria-expanded={open === i} aria-controls={"svc-panel-" + i} onClick={() => setOpen(open === i ? -1 : i)}>
                 <span className="service__n">{s.n}</span>
                 <span className="service__name">{s.name}</span>
                 <span className="service__blurb">{s.blurb}</span>
-                <span className="service__toggle">{open === i ? "–" : "+"}</span>
-              </div>
-              <div className="service__drawer" style={{ gridTemplateRows: open === i ? "1fr" : "0fr" }}>
+                <span className="service__toggle" aria-hidden="true">{open === i ? "–" : "+"}</span>
+              </button>
+              <div className="service__drawer" id={"svc-panel-" + i} role="region" aria-labelledby={"svc-head-" + i} style={{ gridTemplateRows: open === i ? "1fr" : "0fr" }}>
                 {open === i &&
                 <div className={"service__drawerInner" + (s.work ? " service__drawerInner--work" : "")}>
                   <div className="svc-col">
@@ -1166,7 +1213,7 @@ function Services() {
                   <div className="svc-col"><span className="micro">Next step</span><a className="svc-cta" href="#contact" onClick={(e) => { e.stopPropagation(); e.preventDefault(); const el = document.getElementById("contact"); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 20, behavior: "smooth" }); }}><span>Start a {s.name.toLowerCase()} brief</span><span>↗</span></a></div>
                 </div>}
               </div>
-            </button>
+            </div>
           )}
         </div>
       </div>

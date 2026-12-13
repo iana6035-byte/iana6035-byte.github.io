@@ -30,9 +30,11 @@
     'padding:var(--space-3) var(--space-3) var(--space-3) var(--space-5);border-radius:var(--r-pill);background:var(--lime);color:var(--ink);',
     'font-weight:var(--fw-semibold);font-size:var(--text-body1);text-decoration:none}',
     '.nav-menu__cta .arr{width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--lime);display:inline-flex;align-items:center;justify-content:center}',
-    // Phone header — identical on every page (matches index.html: logo · arrow-only CTA · burger).
-    '@media (max-width:640px){.nav{top:var(--space-2);left:var(--space-2);right:var(--space-2);padding:var(--space-4) var(--space-3) var(--space-4) var(--space-5)}',
-    '.nav__cta span:first-child{display:none}.nav__cta{padding:var(--space-2)}.nav__logo span:last-child{font-size:var(--text-body1)}}',
+    // Phone header — identical on every page: 366×56 at 390 (12px from edges), logo · arrow-only CTA · burger, 44px touch targets.
+    // Padding needs !important because index.html sets the nav padding inline.
+    '@media (max-width:640px){.nav{top:var(--space-3);left:var(--space-3);right:var(--space-3);min-height:56px;padding:6px 6px 6px var(--space-4)!important}',
+    '.nav__right{gap:6px}.nav__cta span:first-child{display:none}.nav__cta{padding:6px}.nav__cta .arr{width:32px;height:32px}',
+    '.nav__burger{width:44px;height:44px}.nav__logo span:last-child{font-size:var(--text-body1)}.nav-menu{left:var(--space-3);right:var(--space-3)}}',
     '@media (prefers-reduced-motion:reduce){.nav-menu,.nav__burger i,.nav__burger i::before,.nav__burger i::after{transition:none}}'
   ].join('');
 

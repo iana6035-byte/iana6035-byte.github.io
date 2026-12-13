@@ -266,3 +266,26 @@ Shared script `assets/nav-menu.js`, included on **every** page before `</body>` 
 - **Behaviour:** closes on link click, Esc, outside click, or resize to desktop. Same-page anchors scroll smoothly with a 20px offset. `aria-expanded`/`aria-controls`, links not tabbable while closed, transitions off for `prefers-reduced-motion`.
 - Link paths are derived from the existing Works pill (`cases.html` vs `../cases.html`), so new pages only need the nav markup + the script tag.
 - **Phone header (≤640px) is also set by this script**, so it's identical on every page: nav `top/left/right: var(--space-2)`, padding `16 12 16 20`, logo text `--text-body1`, CTA collapses to the arrow circle only (`.nav__cta` padding `var(--space-2)`, label hidden) + burger.
+
+## Mobile 390 — mobile review, 2026-12-13
+
+Source: Yana's `mobile_390_ux_review.pdf`. Only phone styles changed (≤640px); desktop is pixel-identical (verified at 1440).
+
+**Where the rules live**
+- `index.html` → `@media (max-width:640px)` block: hero, work cards, services, about.
+- `assets/mobile-shared.css` → linked after the inline `<style>` on **all 15 pages**: contact block + brief form, footer, case-page Project impact + case titles. Edit here, not in page copies.
+- `assets/nav-menu.js` → phone header (all pages).
+
+**Base:** 390 viewport, `.wrap` 20px side padding → 350 content (section side padding 0). Section gap 64px (`--space-12`).
+
+- **Header:** 366×56, 12px from edges, padding `6 6 6 16`; arrow-only CTA 44×44 + burger 44×44; menu panel aligned 12px.
+- **Hero:** H1 `min(48px,12.4vw)` / 1.04 → 3 lines at 320–430. Tags compact (6px 12px). Intro 16/24. Stats in one row of 3 (32px numbers, 11px labels). Marquee unchanged (no overflow).
+- **Section titles:** 32/36, `text-wrap:balance`.
+- **Work cards:** 1 per row, gap 16, no hover lift. Shot previews 16:10 (`.shot__view{aspect-ratio:16/10}`), app card cover 16:10 with phones 96px max. Meta padding 16, title 18/24, metric = lime pill.
+- **Services:** row is now a real `<button class="service__row" aria-expanded aria-controls>` inside `div.service` (links no longer nested in a button; `:focus-visible` outline). Phone: grid areas `n name toggle / . blurb blurb`, min-height 64, padding 12/16, name 22/26, blurb shown only in the open item (14/20). Drawer: Deliverables (1 column) → Engagement | Case study → full-width CTA (48px).
+- **About:** gap 24, sticker 72px, lede 28/32, text 16/24, stats in one row of 3 (32px, labels 12/16, notes 11/14), black middle cell kept.
+- **Contact (shared):** title 44/46; c-links 48px rows; form padding 20, group gap 24, shadow 6px; inputs 16px text, min 44px; chips min 44px, 12px text; submit = full-width 52px button, "Replies in 24h" centered below.
+- **Footer (shared):** padding 20, 2-column grid (Pages | Services), Elsewhere below; links 14/20 with 8px vertical hit padding; meta stacked.
+- **Case pages (shared):** hero title `clamp(32px,10vw,44px)`, decision titles `clamp(24px,7.5vw,28px)`; Project impact 2×2 with smaller padding, and **1 column ≤400px** (inner dividers only).
+
+QA done: no horizontal scroll on all 15 pages at 320/375/390/430 (+ index at 360/414/768); accordion toggles with aria-expanded; menu opens aligned with header. Not done: real iOS Safari test, WCAG contrast measurement.
