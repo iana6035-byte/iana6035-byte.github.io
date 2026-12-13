@@ -301,3 +301,4 @@ QA done: no horizontal scroll on all 15 pages at 320/375/390/430 (+ index at 360
 - `.nav__spark` = 24px lime circle + inline **SVG «Y» monogram** (16px, ink stroke 2.6, round caps), `aria-hidden`. No rotation.
 - Replaced the `✳` character: iOS rendered it as a green emoji square (mobile ≠ desktop), and the asterisk read as the Claude logo.
 - Same markup on all 15 pages — copy from index.html (`<path d="M7 6.5l5 6 5-6M12 12.5v5.5"/>`).
+- **Case Goals (≤640):** `.goal{padding:20px 0;min-height:0;gap:8px}` — equal 20px above/below every goal, text flush with the divider (in mobile-shared.css, all 12 cases).
