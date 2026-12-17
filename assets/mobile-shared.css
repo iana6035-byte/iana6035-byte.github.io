@@ -27,7 +27,7 @@
   .contact__title{font-size:44px;line-height:46px;margin:var(--space-4) 0 var(--space-4)}
   .contact__sub{margin-bottom:var(--space-6)}
   .c-link{grid-template-columns:96px 1fr auto;min-height:48px;padding:var(--space-3) 0}
-  .contact__form{padding:var(--space-5);gap:var(--space-6);box-shadow:6px 6px 0 var(--magenta)}
+  .contact__form{padding:var(--space-5);gap:var(--space-6);box-shadow:6px 6px 0 var(--cobalt)}
   .field{gap:var(--space-2)}
   .field input,.field textarea{font-size:var(--text-body1);min-height:44px;padding:var(--space-2) 0}
   .field textarea{min-height:96px}

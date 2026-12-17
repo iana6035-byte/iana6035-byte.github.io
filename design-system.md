@@ -302,3 +302,7 @@ QA done: no horizontal scroll on all 15 pages at 320/375/390/430 (+ index at 360
 - Replaced the `✳` character: iOS rendered it as a green emoji square (mobile ≠ desktop), and the asterisk read as the Claude logo.
 - Same markup on all 15 pages — copy from index.html (`<path d="M7 6.5l5 6 5-6M12 12.5v5.5"/>`).
 - **Case Goals (≤640):** `.goal{padding:20px 0;min-height:0;gap:8px}` — equal 20px above/below every goal, text flush with the divider (in mobile-shared.css, all 12 cases).
+
+### Brief form shadow (2026-12-16)
+- `.contact__form` identical on all pages: border 1.5px ink, radius r-xl, padding 28, **shadow 8px 8px 0 var(--cobalt)** (desktop) / 6px (≤640, mobile-shared.css).
+- Note: on index, JS palette tweak sets `--magenta` = cobalt at runtime (secondary: cobalt), so use `var(--cobalt)` explicitly on static pages.
